@@ -2,7 +2,7 @@ This framework allows for an 'alternative' way to program/design scenes for the 
 
 Scenes on the Fibaro HC2 is typically invoked by declaring device triggers in the header.
 Ex
-´´´
+`
 --[[
 %% properties
 55 value
@@ -14,7 +14,7 @@ TimeOfDay
 362 CentralSceneEvent
 %% autostart
 --]]
-´´´
+`
 When the state of the declared devices changes state the scene is invoked:
 -the 'value' property of device 55 changes
 -the 'value' property of device 44 changes
