@@ -45,6 +45,19 @@ function main()
     _setClock("t/08:00") -- When debugging off-line, you can set start hour. Obs! format...
     _setMaxTime(48) -- When debugging off-line, number of hours that the simulation should speed through...
 
+   Event.event({type='start'},function(e)
+           -- do startup tasks...
+              end)
+
+   Event.schedule("n/00:00",function(env) -- Every midnight...
+         Event.post(function() fibaro:call(55,'turnOn') end, "t/sunrise") -- Turn off lamp at sunrise
+         Event.post(function() fibaro:call(55,'turnOff') end, "t/sunset") -- ..and turn on lamp at sunset
+    end)
+
+   -- Optional error handler, if you want to deal with errors
+   Event.event({type='error'},function(env) local e = env.event -- catch errors and print them out
+      Log(LOG.ERROR,"Runtime error %s for '%s' receiving event %s",e.err,e.rule,e.event) 
+    end)
 end
 <Rest of the framework code>
 ```
