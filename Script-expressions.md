@@ -9,6 +9,14 @@ Rule.new("<trigger expression> => <expression>")
 ```
 ***
 ## Rule.eval
+```
+Rule.eval("<expression>"[,true/false])
+```
+Evaluates the `<expression>` and optionally logs the output. Useful to setup values in `main()`.  
+Ex.
+```
+Rule.eval('$time=22:15')
+```
 ***
 ## Script functions
 * `$<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `$a=42, print($a)`
