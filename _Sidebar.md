@@ -3,5 +3,5 @@
 [Event functions](/jangabrielsson/EventRunner/wiki/Event-functions)  
 [Event examples](/jangabrielsson/EventRunner/wiki/Event-examples)  
 [Script expressions](/jangabrielsson/EventRunner/wiki/Script-expressions)  
-[Script examples](/jangabrielsson/EventRunner/wiki/Script-examples)
+[Script examples](/jangabrielsson/EventRunner/wiki/Script-examples)  
 [Utilities](/jangabrielsson/EventRunner/wiki/Utilities)
