@@ -1,3 +1,5 @@
+Event functions are the basic primitives to build up scenes in the framework.
+
 ## Event.event
 ```Lua
 Event.event(<event>,<action>)
