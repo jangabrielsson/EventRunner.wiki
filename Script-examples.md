@@ -13,7 +13,7 @@ We also set the variable to true if someone close the door just after (< 3 secs)
     fibaro:call(dev.toilet_down.movement,'setValue',0)
     fibaro:call(dev.toilet_down.lamp_roof,'setValue',0)
 
-    Rule.new("for(00:10,safe($td.movement)&value($td.door)) => not($inBathroom)&off($td.lamp_roof)")
+    Rule.new("for(00:10,safe($td.movement)&trigger($td.door)) => not($inBathroom)&off($td.lamp_roof)")
     Rule.new("breached($td.movement) => if(safe($td.door),$inBathroom=true),on($td.lamp_roof)")
     Rule.new("breached($td.door) => $inBathroom=false")
     Rule.new("safe($td.door)&(last($td.movement)<3) => $inBathroom=true")
@@ -27,7 +27,7 @@ We also set the variable to true if someone close the door just after (< 3 secs)
     post(safe,"t/10:01:15") -- sensor safe, light not turned off because $inBathroom==true
     post(open,"t/10:20") -- door opens, light will be turned off in 10min
 ```
-First rule says that the movement sensor should be safe for 10min, and then if the $inBathroom is false, turn off the lamp. We also include `value($td.door)` in the for test. `value` always returns a value that is not false, so that makes that rule trigger when the door changes state.  
+First rule says that the movement sensor should be safe for 10min, and then if the $inBathroom is false, turn off the lamp. We also include `trigger($td.door)` in the for test. `trigger` always returns a value that is not false, so that makes that rule trigger when the door changes state.  
 
 Second rule turns on the light if the sensor is breached. It also sets $inBathroom to true if the door is closed.  
 
