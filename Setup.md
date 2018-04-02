@@ -35,13 +35,6 @@ function main()
     local dev = conf.dev
     Util.reverseMapDef(dev) -- Make device names availble for debugging
 
-    -- Set up short variables for use in rules
-    for k,v in pairs({ 
-        td=dev.toilet_down,kt=dev.kitchen,ha=dev.hall,
-        lr=dev.livingroom,ba=dev.back,gr=dev.game,
-        ti=dev.tim,ma=dev.max,bd=dev.bedroom}) 
-    do Util.defvar(k,v) end
-
     _setClock("t/08:00") -- When debugging off-line, you can set start hour. Obs! format...
     _setMaxTime(48) -- When debugging off-line, number of hours that the simulation should speed through...
 
@@ -50,8 +43,8 @@ function main()
               end)
 
    Event.schedule("n/00:00",function(env) -- Every midnight...
-         Event.post(function() fibaro:call(55,'turnOn') end, "t/sunrise") -- Turn off lamp at sunrise
-         Event.post(function() fibaro:call(55,'turnOff') end, "t/sunset") -- ..and turn on lamp at sunset
+         Event.post(function() fibaro:call(dev.back.lamp,'turnOn') end, "t/sunrise") -- Turn off lamp at sunrise
+         Event.post(function() fibaro:call(dev.back.lamp,'turnOff') end, "t/sunset") -- ..and turn on lamp at sunset
     end)
 
    -- Optional error handler, if you want to deal with errors
