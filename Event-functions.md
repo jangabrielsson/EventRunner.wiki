@@ -1,7 +1,7 @@
 ```
 Event.event(<event>,<action>)
 ```
-> <event> is a Lua table with a 'type' key. 
+`<event>` is a Lua table with a 'type' key. 
 e.g. {type='property', deviceID=58, propertyName='value'}
 <action> is a Lua function that should be called when an event is received matching the first argument.
 e.g. function(env) fibaro:debug("Ding!") end
