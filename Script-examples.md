@@ -1,11 +1,13 @@
 Examples
 ***
 ## Warning if door is open
-This example checks if a door is open and sends push messages every 10min for five times
+This example checks if a door is open for 10min and then sends push messages every 10min for five times
 ```Lua
 Rule.new("for(00:10,not(safe($hall.door))) => send($user.jan.phone,log('Door open %s min',repeat(5)*10))")
 ```
-...
+'for' takes a <time> that the second argument (condition) should be true. In this case `not(safe($hall.door))`.  
+The first time that the rule triggers (because $hall.door changes state), if the conditions is true `for` return false but starts a timer that when expired runs the rule again. If true then, `for`returns true and the action is run.
+The `repeat` function resets the timer for the `for` so that that it will run again. In this case after 10min. `repeat` takes and argument that is how many times it should repeat. Every time the timer expires a counter is incremented and compared to the argument to `repeat`. `repeat` also returns the current counter value.
 ***
 ## Light auto-off in bathroom
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `$inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
