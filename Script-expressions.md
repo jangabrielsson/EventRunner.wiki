@@ -1,3 +1,11 @@
+Script expressions can be used instead of actions in Event.event(<event>,<action>). Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
+However, the real power is when used with the Rule.new construction.
+***
+## Rule.new
+***
+## Rule.eval
+***
+## Script functions
 * `$<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `$a=42, print($a)`
 * `!<global>`. References to global 'Fibaro' variables. Ex. `!TimeOfDay='Night'` = `fibaro:setGlobal('TimeOfDay','Night')`
 * `DD:DD[:DD]`. Time constant. Ex. `00:10` = 60*10 seconds, `10:05:30` = 3600*10+5*60+30 seconds.
