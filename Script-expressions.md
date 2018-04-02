@@ -50,6 +50,7 @@ Rule.eval('$time=22:15')
 * `power`.
 * `lux`.
 * `value`.
+* `trigger`.
 * `label`.
 * `send`.
 * `press`.
