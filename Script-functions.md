@@ -15,9 +15,9 @@
 * `frm`.
 * `log`.
 * `print`.
-* `tjson`.
-* `osdate`.
-* `ostime`.
+* `tjson`. Converts arument to a json string. Ex. `tjson({a=b})=='[a:b]'`
+* `osdate`. Return os.date(). Ex. `osdate('*t').wday=='Wed'`
+* `ostime`. Return os.time(). Ex. `ostime()`
 * `daily`.
 * `last`.
 * `on`. Turn on light(s). Ex. `on(55)`, `on({55,66,77})`
