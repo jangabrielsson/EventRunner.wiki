@@ -1,4 +1,4 @@
-[Event functions](../Event-functions)  
+[Event functions](/jangabrielsson/EventRunner/wiki/Event-functions)  
 
 [Event examples](../Event-examples)  
 
