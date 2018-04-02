@@ -20,11 +20,11 @@
 * `ostime`.
 * `daily`.
 * `last`.
-* `on`.
-* `isOn`.
-* `off`.
-* `isOff`.
-* `toggle`.
+* `on`. Turn on light(s). Ex. `on(55)`, `on({55,66,77})`
+* `isOn`. Return true if (any) values of IDs are >0. Ex. `isOn(55)`, `isOn({55,66,77})`
+* `off`. Turn of light(s). Ex. `off(55)`, `off({55,66,77})`
+* `isOff`. Return true if (all) values of IDs are 0. Ex. `isOff(55)`, `isOff({55,66,77})`
+* `toggle`. Toggle a 'light' ID. Ex. `toggle(55)`, `toggle({55,66,77})`
 * `power`.
 * `lux`.
 * `value`.
@@ -33,6 +33,8 @@
 * `press`.
 * `scene`.
 * `post`.
+* `start`. Start scene. Ex. `start(66)` = `fibaro:startScene(66)`
+* `stop`. Stop scene. Ex. `stop(66)` = `fibaro:killScene(66)`
 * `safe`.
 * `breached`.
 * `manual`.
