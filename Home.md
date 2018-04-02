@@ -28,7 +28,6 @@ Every time a scene is triggered, a new instance of the scene is spawned, somethi
 This framework takes care of transforming a new scene instances to 'timer threads' in the intial scene instances. The model is based on events being posted to user defined 'event handlers'
 
 ![](https://github.com/jangabrielsson/EventRunner/blob/master/Events_101.png)
-
 Handlers are defined with Event.event. Ex:
 ```
 function main()
