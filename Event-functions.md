@@ -1,3 +1,4 @@
+## Event.event
 ```
 Event.event(<event>,<action>)
 ```
@@ -24,18 +25,22 @@ Event.event({type='global', name='TimeOfDay', value='Night'},
 ```
 
 ***
+## Event.post
 ```
 Event.post(<event>[,<time>])
 ```
 ***
+## Event.schedule
 ```
 Event.schedule(<time>,<action>[,<options>])
 ```
 ***
+## Event.cancel
 ```
 Event.cancel(<postRef>)
 ```
 ***
+## Event.postRemote
 ```
 Event.postRemote(<id>,<event>)
 ```
