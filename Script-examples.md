@@ -1,9 +1,16 @@
 Examples
 ***
+## Warning if door is open
+This example checks if a door is open and sends push messages every 10min for five times
+```Lua
+    Rule.new("for(00:10,not(safe($hall.door))) => send($user.jan.phone,log('Door open %s min',repeat(5)*10))")
+```
+...
+***
 ## Light auto-off in bathroom
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `$inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
 We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. Typical case is to enter the bathroom (sensor breached) and then shortly after close the door...
-```
+```Lua
     -- helper functions
     local function post(e,t) Event.post(e,t) end
     local function prop(id,state,prop) return {type='property', deviceID=id, propertyName=prop, value=state} end
