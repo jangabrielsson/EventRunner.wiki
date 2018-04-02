@@ -2,7 +2,7 @@ Examples
 ***
 ## Light auto-off in bathroom
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `$inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
-We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. TYpical case is to enter the bathroom (sensor breached) and then shortly after close the door...
+We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. Typical case is to enter the bathroom (sensor breached) and then shortly after close the door...
 ```
     -- helper functions
     local function post(e,t) Event.post(e,t) end
@@ -19,11 +19,18 @@ We also set the variable to true if someone close the door just after (< 3 secs)
     Rule.new("safe($td.door)&(last($td.movement)<3) => $inBathroom=true")
 
     -- Test rules
-    post(open,"t/10:00")
-    post(breach,"t/10:00:02")
-    post(close,"t/10:00:04")
-    post(safe,"t/10:00:32")
-    post(breach,"t/10:00:45")
-    post(safe,"t/10:01:15")
-    post(open,"t/10:20")
+    post(open,"t/10:00") -- open door
+    post(breach,"t/10:00:02") -- breach sensor
+    post(close,"t/10:00:04") -- close door, $inBathroom will be set to true
+    post(safe,"t/10:00:32") -- sensor safe after 30s
+    post(breach,"t/10:00:45") -- sensor breached again
+    post(safe,"t/10:01:15") -- sensor safe, light not turned off because $inBathroom==true
+    post(open,"t/10:20") -- door opens, light will be turned off in 10min
 ```
+First rule says that the movement sensor should be safe for 10min, and then if the $inBathroom is false, turn off the lamp. We also include `value($td.door)` in the for test. `value` always returns a value that is not false, so that makes that rule trigger when the door changes state.  
+
+Second rule turns on the light if the sensor is breached. It also sets $inBathroom to true if the door is closed.  
+
+Third rule sets $inBathroom to false if door is opened. We don't know if someone leaves.  
+
+Fourth rule sets $inBathroom to true if door is closed within 3 seconds from sensor being breached.
