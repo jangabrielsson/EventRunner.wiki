@@ -1,7 +1,12 @@
-Script expressions can be used instead of actions in Event.event(<event>,<action>). Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
-However, the real power is when used with the Rule.new construction.
+Script expressions can be used instead of actions in `Event.event(<event>,<action>)`. Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
+However, the real power is when used with the `Rule.new` construction.
 ***
 ## Rule.new
+```Lua
+Rule.new("#<event> => <expression>")
+Rule.new("daily(<time>)&<expression> => <expression>")
+Rule.new("<trigger expression> => <expression>")
+```
 ***
 ## Rule.eval
 ***
