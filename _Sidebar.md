@@ -1,7 +1,5 @@
+[Intro](/jangabrielsson/EventRunner/wiki/Home)  
 [Event functions](/jangabrielsson/EventRunner/wiki/Event-functions)  
-
-[Event examples](../Event-examples)  
-
-[Script expressions](../Event-expressions)  
-
-[Script examples](../Event-examples)
+[Event examples](/jangabrielsson/EventRunner/wiki/Event-examples)  
+[Script expressions](/jangabrielsson/EventRunner/wiki/Event-expressions)  
+[Script examples](/jangabrielsson/EventRunner/wiki/Event-examples)
