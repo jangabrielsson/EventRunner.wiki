@@ -13,7 +13,7 @@ An expression with an '=>' operator is defining a rule.
 There are 3 types of rules;
 * Event trigger rules
 * Daily/scheduling rules
-* DeviceID/Globals expression triggering rules
+* DeviceID/Globals expression triggering rules  
 Expression without '=>' are just evaluated and the result is returned.
 ***
 ## Rule.load
