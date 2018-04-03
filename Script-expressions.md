@@ -1,21 +1,39 @@
 Script expressions can be used instead of actions in `Event.event(<event>,<action>)`. Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
 However, the real power is when used with the `Rule.new` construction.
 ***
-## Rule.new
-```Lua
-Rule.new("#<event> => <expression>")
-Rule.new("daily(<time>)&<expression> => <expression>")
-Rule.new("<trigger expression> => <expression>")
-```
-***
 ## Rule.eval
+```Lua
+Rule.eval("#<event> => <expression>")
+Rule.eval("daily(<time>)&<expression> => <expression>")
+Rule.eval("<trigger expression> => <expression>")
+Rule.eval("<expression>")
 ```
-Rule.eval("<expression>"[,true/false])
+Evaluate the script expression and return the result.
+An expression with an '=>' operator is defining a rule.  
+There are 3 types of rules;
+* Event trigger rules
+* Daily/scheduling rules
+* DeviceID/Globals expression triggering rules
+...
+***
+## Rule.load
 ```
-Evaluates the `<expression>` and optionally logs the output. Useful to setup values in `main()`.  
+Rule.load([[
+   <expression1>
+    <cont. of expression1>
+   <expression2>
+    <cont. of expression2>
+   ...
+   ]])
+```
+Allows for loading and running multiple rules/expressions in one swoop...
 Ex.
 ```
-Rule.eval('$time=22:15')
+Rule.load([[
+      $a=6;$b=8
+      log("%d+%d=%d",$a,$b,$a+$b)
+      isOn(55) => off(77)
+   ]])
 ```
 ***
 ## Script functions
