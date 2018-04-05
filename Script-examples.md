@@ -3,7 +3,7 @@ Examples
 ## Warning if door is open
 This example checks if a door is open for 10min and then sends push messages every 10min for five times
 ```Lua
-Rule.new("for(00:10,not(safe($hall.door))) => send($user.jan.phone,log('Door open %s min',repeat(5)*10))")
+Rule.eval("for(00:10,not(safe($hall.door))) => send($user.jan.phone,log('Door open %s min',repeat(5)*10))")
 ```
 'for' takes a <time> that the second argument (condition) should be true. In this case `not(safe($hall.door))`.  
 The first time that the rule triggers (because $hall.door changes state), if the conditions is true, then `for` returns false but starts a timer that when expired runs the rule again. If true then, `for` returns true and the action is run.
@@ -13,10 +13,10 @@ The `repeat` function resets the timer for the `for` so that that it will run ag
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `$inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
 We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. Typical case is to enter the bathroom (sensor breached) and then shortly after close the door...
 ```Lua
-Rule.new("for(00:10,safe($td.movement)&trigger($td.door)) => not($inBathroom)&off($td.lamp_roof)")
-Rule.new("breached($td.movement) => if(safe($td.door),$inBathroom=true),on($td.lamp_roof)")
-Rule.new("breached($td.door) => $inBathroom=false")
-Rule.new("safe($td.door)&(last($td.movement)<3) => $inBathroom=true")
+Rule.eval("for(00:10,safe($td.movement)&trigger($td.door)) => not($inBathroom)&off($td.lamp_roof)")
+Rule.eval("breached($td.movement) => if(safe($td.door),$inBathroom=true),on($td.lamp_roof)")
+Rule.eval("breached($td.door) => $inBathroom=false")
+Rule.eval("safe($td.door)&(last($td.movement)<3) => $inBathroom=true")
 
 -- Test rules
 -- helper functions
@@ -43,3 +43,17 @@ Second rule turns on the light if the sensor is breached. It also sets $inBathro
 Third rule sets $inBathroom to false if door is opened. We don't know if someone leaves.  
 
 Fourth rule sets $inBathroom to true if door is closed within 3 seconds from sensor being breached.
+***
+## Turning of lights at Earth hour
+s
+```Lua
+    Rule.eval("$lights={$td.lamp_roof,$lr.lamp_roof_sofa}",true)
+    Rule.eval("$earthDates={2019/3/30/20:30,2020/3/28/20:30}",true)
+    Rule.eval("dolist($v,$earthDates,post(#earthHour,$v))",true)
+    Rule.eval([[#earthHour{} =>
+              debug(true);$states={};
+              dolist($v,$lights,add($states,{id=$v,value=value($v)}));
+              off($lights);
+              post(#earthHourOff,+/01:00)]])
+    Rule.eval("#earthHourOff => dolist($v,$states,setValue($v.id,$v.value))")
+```
