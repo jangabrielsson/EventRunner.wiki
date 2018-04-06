@@ -1,5 +1,5 @@
 Script expressions can be used instead of actions in `Event.event(<event>,<action>)`. Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
-However, the real power is when used with the `Rule.new` construction.
+However, the real power is when used with the `Rule.eval` construction.
 ***
 ## Rule.eval
 ```Lua
