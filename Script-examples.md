@@ -45,10 +45,10 @@ Third rule sets $inBathroom to false if door is opened. We don't know if someone
 Fourth rule sets $inBathroom to true if door is closed within 3 seconds from sensor being breached.
 ***
 ## Turning of lights at Earth hour
-s
+Rule that schedules events 4 years into the future to turn off light at EarthHour...
 ```Lua
     Rule.eval("$lights={$td.lamp_roof,$lr.lamp_roof_sofa}",true)
-    Rule.eval("$earthDates={2019/3/30/20:30,2020/3/28/20:30}",true)
+    Rule.eval("$earthDates={2019/3/30/20:30,2020/3/28/20:30,2021/3/27/20:30,2022/2/26/20:30}",true)
     Rule.eval("dolist($v,$earthDates,post(#earthHour,$v))",true)
     Rule.eval([[#earthHour{} =>
               debug(true);$states={};
