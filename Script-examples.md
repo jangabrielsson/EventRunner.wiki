@@ -5,7 +5,7 @@ This example checks if a door is open for 10min and then sends push messages eve
 ```Lua
 Rule.eval("for(00:10,not(safe($hall.door))) => send($user.jan.phone,log('Door open %s min',repeat(5)*10))")
 ```
-'for' takes a <time> that the second argument (condition) should be true. In this case `not(safe($hall.door))`.  
+'for' takes a `<time>` that the second argument (condition) should be true. In this case `not(safe($hall.door))`.  
 The first time that the rule triggers (because $hall.door changes state), if the conditions is true, then `for` returns false but starts a timer that when expired runs the rule again. If true then, `for` returns true and the action is run.
 The `repeat` function resets the timer for the `for` so that that it will run again. In this case after 10min. `repeat` takes an argument of how many times it should repeat. Every time the timer expires a counter is incremented and compared to the argument to `repeat`. `repeat` also returns the current counter value.
 ***
