@@ -35,7 +35,8 @@ Ex.
 Rule.load([[
       $a=6;$b=8
       log("%d+%d=%d",$a,$b,$a+$b)
-      isOn(55) => off(77)
+      isOn(55) => off(77);
+        log("Turning of lamp!")
    ]])
 ```
 ***
