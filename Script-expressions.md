@@ -18,9 +18,11 @@ There are 3 types of rules;
 Expression without '=>' are just evaluated and the result is returned.
 ***
 ## Rule.load
+This is an convenience function to load many rules defined in one string. Rules spaning over multiple lines need additional lines to be intended.
 ```
 Rule.load([[
    <expression1>
+    <cont. of expression1>
     <cont. of expression1>
    <expression2>
     <cont. of expression2>
