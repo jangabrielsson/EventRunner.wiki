@@ -1,15 +1,15 @@
 This model based on matching and posting events. Two main functions are provided in this example code;
-´´´
+```
 Event.event(pattern,function)
 Event.post(event,time)
-´´´
+```
 Event:event(pattern,function) declares a handler for 'incoming' events.  
 'pattern' is any Lua key/value table matched against incoming events. The event needs at least a 'type' key, something that all Fibaro events (source triggers) have. 'function' is the handler called if the event matches.  
 Ex.   
-´´´
+```
 Event.event({type='property', propertyName='value', deviceID=310}, 
   function(env) fibaro:debug("Hello!") end)
-'''
+```
 This prints "Hello!" when a value property event for device id 310 is recieved (given that it is declared in the scene header)   
 Patterns can be a bit more elaborate and may contain variables to be matched against.   
 Ex.   
