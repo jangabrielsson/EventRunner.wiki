@@ -51,7 +51,7 @@ Rule that schedules events 4 years into the future to turn off light at EarthHou
     Rule.eval("$earthDates={2019/3/30/20:30,2020/3/28/20:30,2021/3/27/20:30,2022/2/26/20:30}",true)
     Rule.eval("dolist($v,$earthDates,post(#earthHour,$v))",true)
     Rule.eval([[#earthHour{} =>
-              debug(true);$states={};
+              $states={};
               dolist($v,$lights,add($states,{id=$v,value=value($v)}));
               off($lights);
               post(#earthHourOff,+/01:00)]])
