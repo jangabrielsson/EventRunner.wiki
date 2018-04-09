@@ -16,11 +16,11 @@ TimeOfDay
 --]]
 ```
 When the state of the declared devices changes state the scene is invoked:
-* -the 'value' property of device 55 changes
-* -the 'value' property of device 44 changes
-* -the 'power' property of device 65 changes
-* -the global Fibaro variable 'TimeOfDay' changes
-* -the device 362 emits a 'CentralSceneEvent'
+* the 'value' property of device 55 changes
+* the 'value' property of device 44 changes
+* the 'power' property of device 65 changes
+* the global Fibaro variable 'TimeOfDay' changes
+* the device 362 emits a 'CentralSceneEvent'
 The '%% autostart' tells the scene to respond to triggers
 
 Every time a scene is triggered, a new instance of the scene is spawned, something that makes it difficult to "remember" state between scene invocations. There are global Fibaro variables that can be set and retrieved but they are a bit cumbersome use.
