@@ -44,6 +44,7 @@ Rule.load([[
 * `$<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `$a=42, print($a)`
 * `!<global>`. References to global 'Fibaro' variables. Ex. `!TimeOfDay='Night'` = `fibaro:setGlobal('TimeOfDay','Night')`
 * `DD:DD[:DD]`. Time constant. Ex. `00:10` = `60*10 seconds`, `10:05:30` = `3600*10+5*60+30 seconds`.
+* `YEAR/MONTH/DAY/DD:DD[:DD]`. Long date constant. Ex. `2018/12/25/08:00. Converted to seconds since 1 Jan. 1970 (os.time())
 * `#<event>[{<table>}]`. Event structure. Ex. `#property{deviceID=55}` = `{type='property', deviceID=55}`. `#test` = `{type='test'}`
 * `midnight`. Constant for os.time() for last midnight
 * `sunset`,`sunrise`. Constant for seconds to sunset orsunrise from midnight
