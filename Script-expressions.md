@@ -33,15 +33,15 @@ Allows for loading and running multiple rules/expressions in one swoop...
 Ex.
 ```
 Rule.load([[
-      $a=6;$b=8
-      log("%d+%d=%d",$a,$b,$a+$b)
+      a=6;b=8
+      log("%d+%d=%d",a,b,a+b)
       isOn(55) => off(77);
         log("Turning of lamp!")
    ]])
 ```
 ***
 ## Script functions
-* `$<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `$a=42, print($a)`
+* `<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `a=42; print(a)`
 * `!<global>`. References to global 'Fibaro' variables. Ex. `!TimeOfDay='Night'` = `fibaro:setGlobal('TimeOfDay','Night')`
 * `DD:DD[:DD]`. Time constant. Ex. `00:10` = `60*10 seconds`, `10:05:30` = `3600*10+5*60+30 seconds`.
 * `YEAR/MONTH/DAY/DD:DD[:DD]`. Long date constant. Ex. `2018/12/25/08:00`. Converted to seconds since 1 Jan. 1970 (os.time())
