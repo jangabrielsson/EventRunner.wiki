@@ -99,10 +99,10 @@ Grammar
 * `:stop`. Stop scene. Ex. `66:stop` = `fibaro:killScene(66)`
 * `:safe`.
 * `:breached`.
-* `post`. Post a event. Ex. `post(#foo{val=66+2},n/10:00`posts event {type='foo',val=68} at the next 10 o'clock. The time argument is optional and defaults to now.
+* `post`. Post an event. Ex. `post(#foo{val=66+2},n/10:00`posts event {type='foo',val=68} at the next 10 o'clock. The time argument is optional and defaults to now.
 * `label`.
 * `manual`.
-* `betw`.
+* `betw`. Checks if time is in intervall.Ex. `betw(10:00,11:00)`. A shorthand syntax is `10:00..11:00` as the operators `..`expands to `betw`.
 * `once`.
 * `for`.
 * `repeat`.
