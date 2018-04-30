@@ -72,7 +72,6 @@ Grammar
 * `not`. Function for logical negation. Ex. `not(true)`
 * `&`. Operator for logical AND. Ex. `true & true´
 * `|`. Operator for logical OR. Ex. `true | false´
-* `if`. If-then-else. Ex. `if($a>6,$a=$a+1,$a=$a+2)`
 * `+`,`-`,`*`,`/`. Mathematical operators. Ex. `55+66-7*3/2`
 * `>`,`<`,`>=`,`<=`,`~=`,`==`. Logical operators for comparision. Ex. `56 >= 44`
 * `progn`.
@@ -100,7 +99,7 @@ Grammar
 * `:stop`. Stop scene. Ex. `66:stop` = `fibaro:killScene(66)`
 * `:safe`.
 * `:breached`.
-* `post`.
+* `post`. Post a event. Ex. `post(#foo{val=66+2},n/10:00`posts event {type='foo',val=68} at the next 10 o'clock. The time argument is optional and defaults to now.
 * `label`.
 * `manual`.
 * `betw`.
