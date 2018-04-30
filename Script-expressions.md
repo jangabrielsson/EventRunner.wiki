@@ -85,8 +85,10 @@ Grammar
 * `:last`.
 * `:on`. Turn on light(s). Ex. `55:on`, `{55,66,77}:on`
 * `:isOn`. Return true if (any) values of IDs are >0. Ex. `55:isOn`, `{55,66,77}:isOn`
-* `:off`. Turn of light(s). Ex. `off(55)`, `off({55,66,77})`
+* `:isAllOn`. Return true if (all) values of IDs are >0. 
+* `:off`. Turn of light(s). Ex. `55:off`, `{55,66,77}:off`
 * `:isOff`. Return true if (all) values of IDs are 0. Ex. `55:isOff`, `{55,66,77}:isOff`
+* `:isAnyOff`. Return true if (any) values of IDs are 0. 
 * `:toggle`. Toggle a 'light' ID. Ex. `55:toggle`, `{55,66,77}:toggle`
 * `:power`. Synonym for `:value`.
 * `:lux`. Synonym for `:value`.
