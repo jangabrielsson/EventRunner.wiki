@@ -35,8 +35,8 @@ Ex.
 Rule.load([[
       a=6;b=8
       log("%d+%d=%d",a,b,a+b)
-      isOn(55) => off(77);
-        log("Turning of lamp!")
+      55:isOn => 77:off;
+      log("Turning of lamp!")
    ]])
 ```
 ***
@@ -78,33 +78,31 @@ Grammar
 * `progn`.
 * `frm`.
 * `log`.
-* `print`.
 * `tjson`. Converts arument to a json string. Ex. `tjson({a=b})=='[a:b]'`
 * `osdate`. Return os.date(). Ex. `osdate('*t').wday=='Wed'`
 * `ostime`. Return os.time(). Ex. `ostime()`
 * `daily`.
-* `last`.
-* `on`. Turn on light(s). Ex. `on(55)`, `on({55,66,77})`
-* `isOn`. Return true if (any) values of IDs are >0. Ex. `isOn(55)`, `isOn({55,66,77})`
-* `off`. Turn of light(s). Ex. `off(55)`, `off({55,66,77})`
-* `isOff`. Return true if (all) values of IDs are 0. Ex. `isOff(55)`, `isOff({55,66,77})`
-* `toggle`. Toggle a 'light' ID. Ex. `toggle(55)`, `toggle({55,66,77})`
-* `power`.
-* `lux`.
-* `value`.
-* `trigger`.
-* `label`.
-* `send`.
-* `press`.
-* `scene`.
+* `:last`.
+* `:on`. Turn on light(s). Ex. `55:on`, `{55,66,77}:on`
+* `:isOn`. Return true if (any) values of IDs are >0. Ex. `55:isOn`, `{55,66,77}:isOn`
+* `:off`. Turn of light(s). Ex. `off(55)`, `off({55,66,77})`
+* `:isOff`. Return true if (all) values of IDs are 0. Ex. `55:isOff`, `{55,66,77}:isOff`
+* `:toggle`. Toggle a 'light' ID. Ex. `55:toggle`, `{55,66,77}:toggle`
+* `:power`. Synonym for `:value`.
+* `:lux`. Synonym for `:value`.
+* `:value`.
+* `:msg=<string>`. Push message. Ex. `55:msg='Hello'`, `{55,66,77}:msg='Hello'`
+* `:btn=<num>`.
+* `:scene`.
+* `:start`. Start scene. Ex. `66:start` = `fibaro:startScene(66)`
+* `:stop`. Stop scene. Ex. `66:stop` = `fibaro:killScene(66)`
+* `:safe`.
+* `:breached`.
 * `post`.
-* `start`. Start scene. Ex. `start(66)` = `fibaro:startScene(66)`
-* `stop`. Stop scene. Ex. `stop(66)` = `fibaro:killScene(66)`
-* `safe`.
-* `breached`.
+* `label`.
 * `manual`.
 * `betw`.
 * `once`.
 * `for`.
 * `repeat`.
-* `%<fun>`. 
+* `<fun>`. 
