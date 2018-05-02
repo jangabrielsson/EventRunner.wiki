@@ -4,6 +4,10 @@ Examples
 This example checks if a door is open for 10min and then sends push messages every 10min for five times
 ```Lua
 Rule.eval("for(00:10,not(hall.door:safe)) => user.jan.phone:msg=log('Door open %s min',repeat(5)*10)")
+
+-- Test open door warning logic
+Rule.eval("wait(t/09:30); hall.door:value=1") -- open door
+Rule.eval("wait(t/10:00); hall.door:value=0") -- close door
 ```
 'for' takes a `<time>` that the second argument (condition) should be true. In this case `not(hall.door:safe)`.  
 The first time that the rule triggers (because hall.door changes state), then if the conditions is true, `for` returns false but starts a timer that when expired runs the rule again. If true then `for` returns true and the action is run.
@@ -13,30 +17,20 @@ The `repeat` function resets the timer for `for` so it will run again. In this c
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
 We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. Typical case is to enter the bathroom (sensor breached) and then shortly after close the door...
 ```Lua
-Rule.eval("for(00:10,td.movement:safe&td.door:trigger) => not(inBathroom)&td.lamp_roof:off")
-Rule.eval("td.movement:breached => td.door:safe & inBathroom=true ; td.lamp_roof:on")
-Rule.eval("td.door:breached => inBathroom=false")
-Rule.eval("td.door:safe & td.movement:last<3 => inBathroom=true")
+Rule.eval("for(00:10,bathroom.sensor:safe &bathroom.door:value) => not(inBathroom)&bathroom.lamp:off")
+Rule.eval("bathroom.sensor:breached => bathroom.door:safe & inBathroom=true ; bathroom.lamp:on")
+Rule.eval("bathroom.door:breached => inBathroom=false")
+Rule.eval("bathroom.door:safe & bathroom.sensor:last<=3 => inBathroom=true")
 
--- Test rules
--- helper functions
-local function post(e,t) Event.post(e,t) end
-local function prop(id,state,prop) return {type='property', deviceID=id, propertyName=prop, value=state} end
-local breach,safe=prop(dev.toilet_down.movement,1),prop(dev.toilet_down.movement,0)
-local open,close=prop(dev.toilet_down.door,1),prop(dev.toilet_down.door,0)
--- prime the devices, door closed and sensor safe
-fibaro:call(dev.toilet_down.movement,'setValue',0)
-fibaro:call(dev.toilet_down.lamp_roof,'setValue',0)
--- Simulate events
-post(open,"t/10:00") -- open door
-post(breach,"t/10:00:02") -- breach sensor
-post(close,"t/10:00:04") -- close door, $inBathroom will be set to true
-post(safe,"t/10:00:32") -- sensor safe after 30s
-post(breach,"t/10:00:45") -- sensor breached again
-post(safe,"t/10:01:15") -- sensor safe, light not turned off because $inBathroom==true
-post(open,"t/10:20") -- door opens, light will be turned off in 10min
+-- Test bathroom rules
+Rule.eval("wait(t/15:30); bathroom.door:value=1") -- open door
+Rule.eval("wait(t/15:31); bathroom.sensor:value=1") -- breach sensor
+Rule.eval("wait(t/15:34); bathroom.door:value=0") -- close door
+Rule.eval("wait(t/15:51); bathroom.sensor:value=0") -- sensor safe (20s)
+Rule.eval("wait(t/16:01); bathroom.door:value=1") -- open door after 10min
+Rule.eval("wait(t/16:05); bathroom.door:value=0") -- close door
 ```
-First rule says that the movement sensor should be safe for 10min, and then if the inBathroom is false, turn off the lamp. We also include `td.door:trigger` in the for test. `trigger` always returns a value that is not false, so that makes that rule trigger when the door changes state.  
+First rule says that the movement sensor should be safe for 10min, and then if the inBathroom is false, turn off the lamp. We also include `td.door:value` in the for test, which makes that rule trigger when the door changes state.  
 
 Second rule turns on the light if the sensor is breached. It also sets inBathroom to true if the door is closed.  
 
