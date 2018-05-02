@@ -47,12 +47,12 @@ Grammar
 <global> ::= !<symbol> 
 <var> ::= <symbol>
 <constant> ::= 'now' | 'midnight' | 'sunrise' | 'sunset' | 'true' | 'false' | 'nil' | '{}' 
-<oper> ::= + | - | * | / | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : 
+<oper> ::= + | - | * | / | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : | ! | @
 <expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <time> | <addr>
 <expr> ::= <expr> <oper> <expr> | - <expr> | ( <expr> )
 <expr> ::= fn(<var>,...,<var>) -> <statements> end
 <expr> ::= <expr>[<expr>]
-<expr> ::= <expr> ? <expr> : <expr>
+<expr> ::= <expr> ? <expr> : <expr> -- not implemented yet...
 <call> ::= <fun>(<expr>, ..., <expr>) | <var>(<expr>, ..., <expr>) | (<expr>)(<expr>, ..., <expr>)
 <statements> ::= statement [ ; <statements> ]
 <statement> ::= <expr>
@@ -69,19 +69,20 @@ Grammar
 * `sunset`,`sunrise`. Constant for seconds to sunset orsunrise from midnight
 * `now`. Constant for seconds since midnight to now. E.g. os.time()-midnight
 * `env`. Constant containing the current environment. Ex. `env.event.type=='property'`
-* `not`. Function for logical negation. Ex. `not(true)`
+* `!`. Operator for logical negation. Ex. `!true`
 * `&`. Operator for logical AND. Ex. `true & true´
 * `|`. Operator for logical OR. Ex. `true | false´
 * `+`,`-`,`*`,`/`. Mathematical operators. Ex. `55+66-7*3/2`
 * `>`,`<`,`>=`,`<=`,`~=`,`==`. Logical operators for comparision. Ex. `56 >= 44`
 * `progn`.
-* `frm`.
-* `log`.
+* `frm`. Format, like Lua's `string.format`. Ex. frm('%s+%s=%s',5,4,5+4)
+* `log`.Like `frm` but logs the result to the console. Ex. log('%s+%s=%s',5,4,5+4)
 * `tjson`. Converts arument to a json string. Ex. `tjson({a=b})=='[a:b]'`
 * `osdate`. Return os.date(). Ex. `osdate('*t').wday=='Wed'`
 * `ostime`. Return os.time(). Ex. `ostime()`
-* `daily`.
-* `:last`.
+* `daily`. Function for specifying daily event in left hand side of rules. Takes a time or array of times.
+* `@`. Unary operator version of `daily`. Ex. `@10:00 => log("Hello!")`
+* `:last`. Return seconds since device last changed. 
 * `:on`. Turn on light(s). Ex. `55:on`, `{55,66,77}:on`
 * `:isOn`. Return true if (any) values of IDs are >0. Ex. `55:isOn`, `{55,66,77}:isOn`
 * `:isAllOn`. Return true if (all) values of IDs are >0. 
@@ -94,11 +95,11 @@ Grammar
 * `:value`.
 * `:msg=<string>`. Push message. Ex. `55:msg='Hello'`, `{55,66,77}:msg='Hello'`
 * `:btn=<num>`.
-* `:scene`.
+* `:scene`. Returns sceneActivation value for device
 * `:start`. Start scene. Ex. `66:start` = `fibaro:startScene(66)`
 * `:stop`. Stop scene. Ex. `66:stop` = `fibaro:killScene(66)`
-* `:safe`.
-* `:breached`.
+* `:safe`. Same as `:isOff`
+* `:breached`. Same as `:isON`
 * `post`. Post an event. Ex. `post(#foo{val=66+2},n/10:00`posts event {type='foo',val=68} at the next 10 o'clock. The time argument is optional and defaults to now.
 * `label`.
 * `manual`.
