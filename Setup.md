@@ -10,7 +10,7 @@ There are a few variables in the EventRunner.lua that affect the execution.
 * _deviceTable. Name of the fibaro global holding your json device table. Only used by your own code to read in data.
 
 In EventRunnerDebug.lua there are some more important variables. Note that EventRunnerDebug.lua is only included if running off-line as HC2 doesn't support 'dofile'. However, this is the point as the file only contain code for off-line running. Like 'setTimeout', 'net.HTTPClient' etc, and implementations of fibaro:* functions.
-*_REMOTE. If set to true will use FibaroSceneAPI to call functions on HC2, else emulate them locally...
+* _REMOTE. If set to true will use FibaroSceneAPI to call functions on HC2, else emulate them locally...
 * _MEM. If true adds memory usage info to log output.
 * _speedtime. If nil will run the clock in normal speed. If set to number of hours will speed through that many hours. Very convenient for debugging schedulers running over days... Ex. 24*7 will speed through 1 week.
 * __fibaroSceneId. Set to scene ID. On HC2 this variable is defined to the current scenes ID
