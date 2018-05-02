@@ -19,7 +19,7 @@ Eval.rule([[@sunset-00:15 & $Presence~='away' =>
 Eval.rule([[@sunset-00:15 & wday('mon-fri') & $Presence~='away' => 
                 kitchen.lamp:on; phone.jan:msg=log('Turning on lamp, Presence=%s',$Presence)]])
 ```
-* Event trigger rules. These will execute the <expression> if the event is matched. Ex. 
+* Event trigger rules. These will execute the `<expression>` if the event is matched. Ex. 
 ```Lua
 Eval.rule("#property{deviceID=66} => log('lamp changed state')")
 Eval.rule("#property{deviceID=kitchen.lamp, value='$>0'} => log('kitchen lamp value=%s',value)")
