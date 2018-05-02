@@ -13,6 +13,21 @@ Rule.eval("wait(t/10:00); hall.door:value=0") -- close door
 The first time that the rule triggers (because hall.door changes state), then if the conditions is true, `for` returns false but starts a timer that when expired runs the rule again. If true then `for` returns true and the action is run.
 The `repeat` function resets the timer for `for` so it will run again. In this case after 10min. `repeat` takes an argument for how many times it should repeat. Every time the timer expires, a counter is incremented and compared to the argument to `repeat`. `repeat` also returns the current counter value.
 ***
+## Auto-off spotlights
+Turns offs spotlights if no sensor has been breached for 10 min
+```Lua
+Rule.eval("downstairs_move={kitchen.sensor,hall.sensor,room.sensor}") -- sensors
+Rule.eval("downstairs_spots={room.light,kitchen.light,hall.light}") -- spots
+Rule.eval([[for(00:10,downstairs_move:safe & downstairs_spots:isOn) => 
+    downstairs_spots:off; log('Turning off spots after 10min of inactivity downstairs')]])
+
+-- Test auto-off spots logic
+Rule.eval("downstairs_move:value=0") -- all sensor safe
+Rule.eval("downstairs_spots:value=0") -- all spots off
+Rule.eval("wait(t/11:00); hall.sensor:on") -- sensor triggered
+Rule.eval("wait(t/11:00:45); hall.light:on") -- light turned on
+Rule.eval("wait(t/11:05:10); hall.sensor:off") -- sensor safe, lights should turn off in 10min
+```
 ## Light auto-off in bathroom
 The example below uses two sensor, one motion sensor and one door sensor. The rules turn on/off the light depending on the sensors. We use the door sensor to set a variable `inBathroom`to true when the door is closed and someone moves in the bathroom. In this way the light don't accidentally turn off if someone is still for a long time inside the bathroom...
 We also set the variable to true if someone close the door just after (< 3 secs) the movement sensor is breached. Typical case is to enter the bathroom (sensor breached) and then shortly after close the door...
