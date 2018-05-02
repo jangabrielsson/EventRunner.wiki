@@ -11,9 +11,18 @@ Rule.eval("<expression>")
 Evaluate the script expression and return the result.
 An expression with an '=>' operator is defining a rule.  
 There are 3 types of rules;
-* Event trigger rules
-* Daily/scheduling rules
-* DeviceID/Globals expression triggering rules  
+* Event trigger rules. These will execute the <expression> if the event is matched. Ex. 
+```Lua
+test.
+```
+* Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that times. Eventual other triggers will be ignored.
+```Lua
+test.
+```
+* DeviceID/Globals expression triggering rules. Any other rule with a left hand side containing expression(s) deqaling with deviceIDs or fibaro globals will be called when those IDs and/or globals change state.
+```Lua
+test.
+```  
 
 Expression without '=>' are just evaluated and the result is returned.
 ***
