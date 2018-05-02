@@ -13,7 +13,7 @@ An expression with an '=>' operator is defining a rule.
 There are 3 types of rules;
 * Event trigger rules. These will execute the <expression> if the event is matched. Ex. 
 ```Lua
-test.
+#property{deviceID=66} => log('lamp changed state')
 ```
 * Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that times. Eventual other triggers will be ignored.
 ```Lua
