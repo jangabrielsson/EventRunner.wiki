@@ -73,6 +73,7 @@ Grammar
 * `&`. Operator for logical AND. Ex. `true & true´
 * `|`. Operator for logical OR. Ex. `true | false´
 * `+`,`-`,`*`,`/`. Mathematical operators. Ex. `55+66-7*3/2`
+* `+=`,`-=`,`*=`. Increment variable. Ex. `a+=7*3/2`. Does not currently work with globals.
 * `>`,`<`,`>=`,`<=`,`~=`,`==`. Logical operators for comparision. Ex. `56 >= 44`
 * `progn`.
 * `frm`. Format, like Lua's `string.format`. Ex. frm('%s+%s=%s',5,4,5+4)
