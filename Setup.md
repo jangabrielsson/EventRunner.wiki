@@ -18,7 +18,7 @@ In EventRunnerDebug.lua there are some more important variables. Note that Event
 * hc2_pwd. HC2 credentials, used for api.x/FibaroSceneAPI calls
 * hc2_ip. ip address of HC2 c, used for api.x/FibaroSceneAPI calls        
 
-A typical scene will have the following structure
+A typical scene will have the below structure (using the basic Event.* API)
 ```
 --[[
 %% properties
