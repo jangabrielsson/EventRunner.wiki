@@ -11,17 +11,24 @@ Rule.eval("<expression>")
 Evaluate the script expression and return the result.
 An expression with an '=>' operator is defining a rule.  
 There are 3 types of rules;
-* Event trigger rules. These will execute the <expression> if the event is matched. Ex. 
-```Lua
-#property{deviceID=66} => log('lamp changed state')
-```
 * Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that times. Eventual other triggers will be ignored.
 ```Lua
-test.
+Eval.rule("@sunset-00:15 => kitchen.lamp:on"
+Eval.rule([[@sunset-00:15 & $Presence~='away' => 
+                kitchen.lamp:on; log('Turning on lamp')]])
+Eval.rule([[@sunset-00:15 & wday('mon-fri') & $Presence~='away' => 
+                kitchen.lamp:on; phone.jan:msg=log('Turning on lamp, Presence=%s',$Presence)]])
+```
+* Event trigger rules. These will execute the <expression> if the event is matched. Ex. 
+```Lua
+Eval.rule("#property{deviceID=66} => log('lamp changed state')")
+Eval.rule("#property{deviceID=kitchen.lamp, value='$>0'} => log('kitchen lamp value=%s',value)")
+Eval.rule("#loop{value='$i<10'} => log('value=%s',i); post(#loop{value=i+1},+/00:01)")
+Eval.rule("post(#loop{value=1})")  
 ```
 * DeviceID/Globals expression triggering rules. Any other rule with a left hand side containing expression(s) deqaling with deviceIDs or fibaro globals will be called when those IDs and/or globals change state.
 ```Lua
-test.
+Eval.rule("kitchen.lamp:isOn => log('kitchen lamp value=%s',kitchen.lamp:value)")
 ```  
 
 Expression without '=>' are just evaluated and the result is returned.
