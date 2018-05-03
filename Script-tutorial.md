@@ -28,7 +28,7 @@ turns on the light for device 55 and 66. Other functions available is:
 * `55:scene`, return the 'sceneActivation' property of a device. 
 * `55:last`, return seconds since the device last changed state.
 * `101:start`, and `101:stop`, start resp. stop the scene with ID 101, works with table of IDs also.  
-all of the above works with tables of IDs.
+all of the above works with tables of IDs.  
 Some 'properties' can be set also. 
 * `55:value=1`, sets the property 'value' to 1. E.g. fibaro:call(55,'setValue','1')
 
