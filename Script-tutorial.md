@@ -3,7 +3,8 @@ Script rules comes in 3 flavors. Event pattern rules, Daily rules, and Trigger r
 Rule.eval("<expression> => <statements>")
 ```
 e.g. a rule contains the '=>' keyword. Rule.eval called on expressions/statements witout '=>' are just executed and returning the result. Useful for setting up values and/or give immediate commands to devices.  
-Let's start with some expressions. Ex.
+Let's start with some expressions.
+## Expressions
 ```
 Rule.eval("2+2*3*(2+2)")
 => 26
@@ -85,4 +86,4 @@ local conf = json.decode(fibaro:getGlobalValue(_deviceTable))
 for var, val in pairs(conf.dev) do Util.setvar(var,val) end
 Rule.eval("room.lamp:isOn")
 ```
-
+## Daily rules
