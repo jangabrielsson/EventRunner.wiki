@@ -36,7 +36,7 @@ Some 'properties' can be set also.
 * `55:value=1`, sets the property 'value' to 1. E.g. `fibaro:call(55,'setValue','1')
 * `:R`, ':G', `:B`, `:color`, `:armed`, `:W`, `:time`, are other properties with corresponding `fibaro:call(55,'setX',Y)` actions.
 * `200:msg="Hello"`, push the message "Hello" to the registered phone with ID 200.
-* `87:btn=2`, presses button 2 on VD with ID 87.
+* `87:btn=2`, presses button 2 on VD with ID 87.   
 One way to play with this is to include the following as the only rule in `main()`
 ```Lua
 function main()
