@@ -76,7 +76,7 @@ Eval:myLamp=55
 Eval:myLamp:isOn
 => true
 ```
-Last example set a variable, `myLamp` to 55 and used that in the expressions. Variables are declared when they are first used. They can also be declared outside the script in Lua to setup variables. Useful for bringing in a home table etc.
+Last example sets a variable, `myLamp` to 55 and used that in the following expressions. Variables are declared when they are first used. They can also be declared outside the script in Lua to setup variables. Useful for bringing in a home table etc.
 ```Lua
 Util.setvar('myLamp',55)
 Rule.eval("myLamp:on")
