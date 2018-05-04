@@ -86,4 +86,64 @@ local conf = json.decode(fibaro:getGlobalValue(_deviceTable))
 for var, val in pairs(conf.dev) do Util.setvar(var,val) end
 Rule.eval("room.lamp:isOn")
 ```
+Fibre's global variables are specified with a `$`prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
+```
+Rule.eval("$Presence")
+=> 1
+Rule.eval("$Presence=$Presence+1")
+Rule.eval("$Presence")
+=> 2
+```
 ## Daily rules
+Rule with a `daily(<time>)` or `daily({<time1>,...})` (or shorthand `@<time>`) are treated as daily rules and is run every day at the time(s) specified. Ex.
+```
+@10:00 => log('10 o'clock')
+@sunset-00:15 => log('Soon sunset')
+@sunrise+00:10 @sunset-00:10 => log('Sunrise or sunset')
+```
+The first rule is run at 10:00 every day. The second at sunset+15min, and the last will be run both at sunrise+10min and sunset-10min. They all call the function `log`that also can take arguments and format like Lua's `string.format`. Ex. `log('%a+%b=&c',4,5,4+5)`  
+Left hand side or the right hand side can contain more conditions to further specify if the action 8right hand side should be carried out).
+```
+@10:00 & wday('mon-wed,sun') => log('10 o'clock Monday,Tuesday,Wednesday, or Sunday')
+@sunrise+00:15 & day('last')&month('jan-jun' => log('Sunrise+15min last day of the month in January to June')
+@sunset-00:10 & $Presence>0 => room.lamp:on; log('Sunset and at home, turning on lamp')
+```
+Right hand side of rules are <statements>. A statement can be an <expr> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; an:on")`
+
+## Trigger rules
+Rules that don't contain 'daily' have their left-hand side scanned for uses of deviceIDs or fibaro globals. All IDs and globals found are used as triggers to run the rule, i.e. any state change the IDs or globals. Ex.
+```Lua
+66:isOn & $Presence>0 => log('lamp on and at home')
+```
+This will identify deviceID 66 and global 'Presence' and whenever they change state the rule will be called. The whole rule will be run so if 66 is not on or 'Presence' is not greater than 0, the right hand statement will not be executed.   
+For this to work the ID 66 and global 'Presence' need to be declared in the header of the scene like normal scenes, or the EventRunner framework will not be notified about the state changes...
+If the left hand contains 'daily', test like above will just be tests and not triggers. Ex.
+```Lua
+@10:00 & 66:isOn & $Presence>0 => log('lamp on and at home at 10 o'clock')
+```
+This will only be run at 10:00 every day and not when 66 or 'Presence' change state. However, the tests need to be true for the statement to be executed. If need to condition a trigger with a time interval, use `..` operator.
+```Lua
+66:isOn & $Presence>0 & 10:00..11:00 => log('lamp on and at home between ten and eleven')
+66:isOn & $Presence>0 & 10:00:00..10:00:03 & wday('fri') => log('lamp on and at home within 3 seconds at 10 on a Friday')
+```
+If no deviceID or global is found (or 'daily') in a rule, the framework will complain. It is important that deviceIDs used are declared before the rule is declared as the scanning is only done when the rule is declared. Ex. if variables are used for device IDs they need to be setup before. Ex.
+```Lua
+Rule.eval('lamp=66')
+Rule.eval("lamp:isOn & $Presence>0 & 10:00..11:00 => log('lamp on and at home between ten and eleven')")
+```
+## Event rules
+Standard fibaro events from devices and globals are easiest handled with trigger rules as in the previous section. However, for 'user defined events', handlers for them can also be declared. Ex.
+```Lua
+Rule.eval("#test{val=42} => log('Value is 42')")
+Rule.eval("#test{val='$x'} => log('Value is %s',x)")
+Rule.eval("#test{val='$x>52'} => log('Value is %s',x)")
+Rule.eval("post(#test{val=42},t/10:00)")
+=> Value is 42
+=> Value is 42
+```
+The first rule sets up a handler that matches events of type `{type='test', val=42}`. 
+In the second rule, 'val' can case match any value but we have specified that it should bind the variable 'x' to whatever actual value 'val' has. ('$' is used here to mark a constraint in matching, and has nothing to do with fibaro globals).
+In the third rule, 'x' is bound to the value of 'val' but we have an additional constraint that val has to be > 52.
+When we in the last expression post the event '#test{val=42}' (at 10:00) the first and the second handler will be triggered. 'x' can conveniently be used as a local variable in the rule.
+```Lua
+
