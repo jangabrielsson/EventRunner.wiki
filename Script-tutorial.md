@@ -208,5 +208,15 @@ This rule triggers whenever the sensor triggers and then checks if it is between
 ```Lua
 Rule.eval("for(00:10,downstair.sensor:isOff) & downstair.lamp:isOn => downstair.lamp:isOff")
 ```
-The `for`expression needs in this case to be true for 10min before it will return true. First time the expression is true a timer is started that checks in 10min if the expression is still true. If the expression turns false during that period, the timer is canceled.
-Sometimes when the `for` expression ...
+The `for`expression needs in this case to be true for 10min before it will return true. First time the expression is true a timer is started that checks in 10min if the expression is still true and then returns true. If the expression turns false during that period, the timer is canceled.
+Sometimes when the `for` expression becomes true, one wants to reset the timer to get a new trigger the time again. Typical case is if a door is open for 10min send a larm, and continue to send an alarm for every 10min until the door is closed. So, there is a need to 'tell' the `for`command to re-enable the timer.
+```Lua
+Rule.eval("for(00:10,downstair.door:breached) => log('Door is open'); repeat()")
+```
+This will log a message every 10min as long as the door is open. `Repeat` returns the number of repetition it has currently done, and it takes an argument how many repeats it should do.
+```Lua
+Rule.eval("for(00:10,downstair.door:breached) => log('Door is open for %s min',repeat(3)*10)")
+=> Door is open for 10 min
+=> Door is open for 20 min
+=> Door is open for 30 min
+```
