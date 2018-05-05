@@ -198,4 +198,9 @@ Rule.eval("wait(t/10:07); 55:on")
 ```
 This turns on the lamp at 10:00, off again at 10:05, and then on again at 10:07.  
 
+`once`is a special function that keeps state so that it only returns true if it's argument is true but was false before. This is a convenient way to stop an event from triggering multiple times. Ex.
+```Lua
+Rule.eval("sensor.downstair:isOn & once(06:00..08:00) => speakWithSONOS('Good morning!')")
+```
+This rule triggers whenever the sensor triggers and then checks if it is between 6-8. If that is true the test `06:00..08:00`needs to turn false before it will be able to turn true again, effectively only greeting people once between 6-8 when the sensor is breached.
 
