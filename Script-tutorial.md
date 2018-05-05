@@ -161,3 +161,41 @@ Util.setvar('myFun',myFun)
 Rule.eval("2*myFun(4,5)+1")
 =>20
 ``` 
+There is also a rudimentary script function syntax (that may change in the future)
+```Lua
+Rule.eval("a=fn(a,b) return(a+b) end; a(4,5)")
+=> 9
+Rule.eval("(fn(a,b) return(a+b) end)(4,5)")
+=> 9
+```
+There are some more built-in functions/statements that are useful.
+```Lua
+Rule.eval($Presence=='away' || 21:00..09:00 >> log('away at night')|| 09:00-21:00 >> log('away at day')")
+```
+`|| <expr> >> <statements>" should be read like an 'if-then' and many can be changed after each other. The snag is that the ';' can not be used to end the 'if-then' statement as the 'then' part can be a list of statements separated by ';'. To overcome that there is a 'double-stop', ';;' that can be used. Ex.
+```Lua
+Rule.eval("55:isOn => $Presence=='home' || 21:00..09:00 >> checkWater() ;; log('home')")
+```
+This will only check the water if it is between 21-09, but will always do the 'log'. With a single ';' the log would have belonged to the statements conditioned by '21:000..09:00'.
+The reason for this syntax is that I like to write rules like this:
+```Lua
+Rule.eval([[$Presence=='away'
+     || 06:00..12:00 >> log('Do things if away between 06-12')
+     || 12:00..15:00 >> log('Do things if away between 12-15')
+     || 15:00..18:00 >> log('Do things if away between 15-18')
+     || 18:00..00:00 >> log('Do things if away between 18-00')
+     || 00:00..06:00 >> log('Do things if away between 00-06')]])
+```
+Another useful function is `wait`. `fibaro:sleep`is not good as it stops anything going on in the scene while sleeping. To overcome that people use `setTimeout`. `wait` looks like a sleep but uses `setTimeout`under the hood so other rules can run meanwhile.
+```Lua
+Rule.eval("55:isOn => wait(00:10); || 55:last>=00:10 >> 55:isOff")
+```
+If device 55 is turned on it waits 10min, then checks if 55 hasn't changed state in the last 10min and if so turns off the light. `wait`is also useful for writing expressions to test rules.
+```Lua
+Rule.eval("wait(t/10:00); 55:on")
+Rule.eval("wait(t/10:05); 55:off")
+Rule.eval("wait(t/10:07); 55:on")
+```
+This turns on the lamp at 10:00, off again at 10:05, and then on again at 10:07.  
+
+
