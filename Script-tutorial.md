@@ -141,9 +141,21 @@ Rule.eval("post(#test{val=42},t/10:00)")
 => Value is 42
 => Value is 42
 ```
-The first rule sets up a handler that matches events of type `{type='test', val=42}`. 
+Event rules can only have a single event on the left hand side, no other test/expressions. Additional test/conditions need to be carried out on the right hand side.
+The first rule in the example sets up a handler that matches events of type `{type='test', val=42}`. 
 In the second rule, 'val' can case match any value but we have specified that it should bind the variable 'x' to whatever actual value 'val' has. ('$' is used here to mark a constraint in matching, and has nothing to do with fibaro globals).
 In the third rule, 'x' is bound to the value of 'val' but we have an additional constraint that val has to be > 52.
-When we in the last expression post the event '#test{val=42}' (at 10:00) the first and the second handler will be triggered. 'x' can conveniently be used as a local variable in the rule.
+When we in the last expression post the event '#test{val=42}' (at 10:00) the first and the second handler will be triggered. 'x' can conveniently be used as a local variable in the rule. This allows the script expressions to be easily used together with the Event.event/Event.post primitives in the base framework.   
+Assume something needs to be done every 15min on some specific days
 ```Lua
-
+Rule.eval("#check => day('wed-sat') & checkWater() ; post(#check,+/00:15)")
+Rule.eval("post('#check")')
+```
+First rule triggers on an incoming {type='check'} event, tests if it is the right day, if so calls the checkWater function and then posts the event again in 15min. This will trigger the rule again and we have a loop checking the water every 15min. The second statement just makes the initial post to get things going. (I may probably extend the script language with a primitive for 'repeats')   
+User defined functions like 'checkWater' above is just local variables bound to Lua functions. Ex.
+```Lua
+local function myFun(a,b) return a+b end
+Util.setvar('myFun',myFun)
+Rule.eval("2*myFun(4,5)+1")
+=>20
+``` 
