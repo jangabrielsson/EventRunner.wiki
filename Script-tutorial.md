@@ -200,7 +200,13 @@ This turns on the lamp at 10:00, off again at 10:05, and then on again at 10:07.
 
 `once`is a special function that keeps state so that it only returns true if it's argument is true but was false before. This is a convenient way to stop an event from triggering multiple times. Ex.
 ```Lua
-Rule.eval("sensor.downstair:isOn & once(06:00..08:00) => speakWithSONOS('Good morning!')")
+Rule.eval("downstair.sensor:isOn & once(06:00..08:00) => speakWithSONOS('Good morning!')")
 ```
 This rule triggers whenever the sensor triggers and then checks if it is between 6-8. If that is true the test `06:00..08:00`needs to turn false before it will be able to turn true again, effectively only greeting people once between 6-8 when the sensor is breached.
 
+`for`allows for checking if a condition is true for a specified duration.
+```Lua
+Rule.eval("for(00:10,downstair.sensor:isOff) & downstair.lamp:isOn => downstair.lamp:isOff")
+```
+The `for`expression needs in this case to be true for 10min before it will return true. First time the expression is true a timer is started that checks in 10min if the expression is still true. If the expression turns false during that period, the timer is canceled.
+Sometimes when the `for` expression ...
