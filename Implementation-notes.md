@@ -16,5 +16,17 @@ The script rules are compiled to a simple stack based 'byte-code'. The advantage
 [["push",0,true],["trace",1],["pop",0],["setVar",0,"b",3],["pop",0],
  ["push",0,8],["var",0,"b"],["*",2],["push",0,10],["+",2],["setVar",1,"a"]]
 ```
+and when run produces the following trace (the `trace`command turns on instruction tracing)
+```
+Sun May 06 13:40:58 pc:3   sp:0   [pop/0]
+Sun May 06 13:40:58 pc:4   sp:1   setVar("b",3)=3
+Sun May 06 13:40:58 pc:5   sp:0   [pop/0]
+Sun May 06 13:40:58 pc:6   sp:1   [push/0,8]
+Sun May 06 13:40:58 pc:7   sp:2   var("b")=3
+Sun May 06 13:40:58 pc:8   sp:1   *(8,3)=24
+Sun May 06 13:40:58 pc:9   sp:2   [push/0,10]
+Sun May 06 13:40:58 pc:10  sp:1   +(24,10)=34
+Sun May 06 13:40:58 pc:11  sp:1   setVar("a",34)=34
+```
 It does some simple compile-time optimisations, like folding constants arithmetic expression.
  
