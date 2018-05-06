@@ -13,8 +13,10 @@ The script rules are compiled to a simple stack based 'byte-code'. The advantage
 
 "trace(true); b=3;a=8*b+10" translates to
 ```
-[["push",0,true],["trace",1],["pop",0],["setVar",0,"b",3],["pop",0],
- ["push",0,8],["var",0,"b"],["*",2],["push",0,10],["+",2],["setVar",1,"a"]]
+[[push/0,true],[trace/1],[pop/0],
+ [setVar/0,"b",3],[pop/0],
+ [push/0,8],[var/0,"b"],[*/2],[push/0,10],[+/2],
+ [setVar/1,"a"]]
 ```
 and when run produces the following trace (the `trace`command turns on instruction tracing, so the first instruction that is traced is the 'pop' of the result from trace)
 ```
