@@ -1,22 +1,22 @@
 First off I really recommend setting up an IDE off-line to test and debug scenes created with the framework before deploying them on the HC2.
 * A recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
 * Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also have a tutorial how to setup ZeroBrane.
-* Download EventRunner.lua, EventRunnerDebug.lua, and test_rules1.lua and put them in your working directory
-* Fire up the IDE and load EventRunner.lua and run it. It is setup to run test examples from the test_rules1.lua file. Play around with enabling other scenarios in that file.
+* Download 'EventRunner.lua', 'EventRunnerDebug.lua', and 'test_rules1.lua' and put them in your working directory
+* Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'test_rules1.lua' file. Play around with enabling other scenarios in that file.
 
-There are a few variables in the EventRunner.lua that affect the execution.
+There are a few variables in the 'EventRunner.lua' that affect the execution.
 * _sceneName. Set to the name of the script/scene. Only used for debug output when scene starts.
 * _debugLevel. 1=sparse output, 4=log everything
 * _deviceTable. Name of the fibaro global holding your json device table. Only used by your own code to read in data.
 
-In EventRunnerDebug.lua there are some more important variables. Note that EventRunnerDebug.lua is only included if running off-line as HC2 doesn't support 'dofile'. However, this is the point as the file only contain code for off-line running. Like 'setTimeout', 'net.HTTPClient' etc, and implementations of fibaro:* functions.
+In 'EventRunnerDebug.lua' there are some more important variables. Note that EventRunnerDebug.lua is only included if running off-line as HC2 doesn't support 'dofile'. However, this is the point as the file only contain code for off-line running. Like 'setTimeout', 'net.HTTPClient' etc, and implementations of fibaro:* functions.
 * _REMOTE. If set to true will use FibaroSceneAPI to call functions on HC2, else emulate them locally...
 * _MEM. If true adds memory usage info to log output.
 * _speedtime. If nil will run the clock in normal speed. If set to number of hours will speed through that many hours. Very convenient for debugging schedulers running over days... Ex. 24*7 will speed through 1 week.
-* __fibaroSceneId. Set to scene ID. On HC2 this variable is defined to the current scene's ID
+* __fibaroSceneId. Set to scene ID. On the HC2 this variable is defined to the current scene's ID
 * hc2_user. HC2 credentials, used for api.x/FibaroSceneAPI calls
 * hc2_pwd. HC2 credentials, used for api.x/FibaroSceneAPI calls
-* hc2_ip. ip address of HC2 c, used for api.x/FibaroSceneAPI calls        
+* hc2_ip. ip address to HC2, used for api.x/FibaroSceneAPI calls        
 
 A typical scene will have the below structure (using the basic Event.* API)
 ```
@@ -62,10 +62,15 @@ function main()
            -- do startup tasks...
               end)
 
+   -- Define some Event handlers...
    Event.schedule("n/00:00",function(env) -- Every midnight...
          Event.post(function() fibaro:call(dev.back.lamp,'turnOn') end, "t/sunrise") -- Turn off lamp at sunrise
          Event.post(function() fibaro:call(dev.back.lamp,'turnOff') end, "t/sunset") -- ..and turn on lamp at sunset
     end)
+
+   -- ...or use the Rule syntax
+   Rule.eval("@sunrise => dev.back.lamp:on")
+   Rule.eval("@sunset => dev.back.lamp:off")
 
    -- Optional error handler, if you want to deal with errors
    Event.event({type='error'},function(env) local e = env.event -- catch errors and print them out
