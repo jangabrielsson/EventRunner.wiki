@@ -16,7 +16,7 @@ The script rules are compiled to a simple stack based 'byte-code'. The advantage
 [["push",0,true],["trace",1],["pop",0],["setVar",0,"b",3],["pop",0],
  ["push",0,8],["var",0,"b"],["*",2],["push",0,10],["+",2],["setVar",1,"a"]]
 ```
-and when run produces the following trace (the `trace`command turns on instruction tracing)
+and when run produces the following trace (the `trace`command turns on instruction tracing, so the first instruction that is traced is the 'pop' of the result from trace)
 ```
 Sun May 06 13:40:58 pc:3   sp:0   [pop/0]
 Sun May 06 13:40:58 pc:4   sp:1   setVar("b",3)=3
