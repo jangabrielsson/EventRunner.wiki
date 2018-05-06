@@ -5,5 +5,5 @@
 [Script expressions](/jangabrielsson/EventRunner/wiki/Script-expressions)  
 [Script tutorial](/jangabrielsson/EventRunner/wiki/Script-tutorial)  
 [Script examples](/jangabrielsson/EventRunner/wiki/Script-examples)  
-[Implementation notes](/jangabrielsson/EventRunner/wiki/Script-engine)  
+[Implementation notes](/jangabrielsson/EventRunner/wiki/Implementation-notes)  
 [Utilities](/jangabrielsson/EventRunner/wiki/Utilities)
