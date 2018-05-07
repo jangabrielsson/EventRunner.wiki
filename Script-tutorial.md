@@ -121,7 +121,7 @@ The reason for using intervals as triggers are that an expression like this:
 ```Lua
 66:isOn & $Presence>0 & 11:00..12:00 => log('lamp on and at home')
 ```
-would not trigger if the lamp is turned on an presence set to >0 before 11:00, as the rule would not be run if there were no further state changes for the lamp or the global. With 11:00 and 12:00:01 as trigger the rule is checked when we enter and leave the time interval too, making the intention of the rule to work.   
+would not trigger if the lamp is turned on and presence set to >0 before 11:00, as the rule would not be run if there were no further state changes for the lamp or the global after 11:00. With 11:00 and 12:00:01 as trigger the rule is checked when we enter and leave the time interval too, making the intention of the rule to work.   
 
 If the left hand contains 'daily', test like above will just be tests and not triggers. Ex.
 ```Lua
