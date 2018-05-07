@@ -86,7 +86,7 @@ local conf = json.decode(fibaro:getGlobalValue(_deviceTable))
 for var, val in pairs(conf.dev) do Util.setvar(var,val) end
 Rule.eval("room.lamp:isOn")
 ```
-Fibre's global variables are specified with a `$`prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
+Fibre's global variables are specified with a `$` prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
 ```
 Rule.eval("$Presence")
 => 1
@@ -102,7 +102,7 @@ Rule with a `daily(<time>)` or `daily({<time1>,...})` (or shorthand `@<time>`) a
 @sunrise+00:10 & @sunset-00:10 => log('Sunrise or sunset')
 ```
 The first rule is run at 10:00 every day. The second at sunset+15min, and the last will be run both at sunrise+10min and sunset-10min. They all call the function `log`that also can take arguments and format like Lua's `string.format`. Ex. `log('%a+%b=&c',4,5,4+5)`  
-Left hand side or the right hand side can contain more conditions to further specify if the action 8right hand side should be carried out).
+Left hand side or the right hand side can contain more conditions to further specify if the action on the right hand side should be carried out).
 ```
 @10:00 & wday('mon-wed,sun') => log('10 o'clock Monday,Tuesday,Wednesday, or Sunday')
 @sunrise+00:15 & day('last')&month('jan-jun' => log('Sunrise+15min last day of the month in January to June')
@@ -111,12 +111,18 @@ Left hand side or the right hand side can contain more conditions to further spe
 Right hand side of rules are <statements>. A statement can be an <expr> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; a:on")`
 
 ## Trigger rules
-Rules that don't contain 'daily' have their left-hand side scanned for uses of deviceIDs or fibaro globals. All IDs and globals found are used as triggers to run the rule, i.e. any state change the IDs or globals. Ex.
+Rules that don't contain 'daily' have their left-hand side scanned for uses of deviceIDs or fibaro globals and time interval tests '..'. All IDs and globals found are used as triggers to run the rule, i.e. any state change the IDs or globals. For intervals, the starting time end the ending time+1 are also triggers. Ex.
 ```Lua
 66:isOn & $Presence>0 => log('lamp on and at home')
 ```
 This will identify deviceID 66 and global 'Presence' and whenever they change state the rule will be called. The whole rule will be run so if 66 is not on or 'Presence' is not greater than 0, the right hand statement will not be executed.   
-For this to work the ID 66 and global 'Presence' need to be declared in the header of the scene like normal scenes, or the EventRunner framework will not be notified about the state changes...
+For this to work the ID 66 and global 'Presence' need to be declared in the header of the scene like normal scenes, or the EventRunner framework will not be notified about the state changes...   
+The reason for using intervals as triggers are that an expression like this:
+```Lua
+66:isOn & $Presence>0 & 11:00..12:00 => log('lamp on and at home')
+```
+would not trigger if the lamp is turned on an presence set to >0 before 11:00, as the rule would not be run if there were no further state changes for the lamp or the global. With 11:00 and 12:00:01 as trigger the rule is checked when we enter and leave the time interval too, making the intention of the rule to work.   
+
 If the left hand contains 'daily', test like above will just be tests and not triggers. Ex.
 ```Lua
 @10:00 & 66:isOn & $Presence>0 => log('lamp on and at home at 10 o'clock')
