@@ -66,7 +66,7 @@ Grammar
 <oper> ::= + | - | * | / | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : | ! | @
 <expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <time> | <addr>
 <expr> ::= <expr> <oper> <expr> | - <expr> | ( <expr> )
-<expr> ::= fn(<var>,...,<var>) -> <statements> end
+<expr> ::= fn(<var>,...,<var>) <statements> end
 <expr> ::= <expr>[<expr>]
 <expr> ::= <expr> ? <expr> : <expr> -- not implemented yet...
 <call> ::= <fun>(<expr>, ..., <expr>) | <var>(<expr>, ..., <expr>) | (<expr>)(<expr>, ..., <expr>)
