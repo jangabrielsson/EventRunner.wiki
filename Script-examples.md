@@ -17,9 +17,16 @@ rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:
 ```Lua
 local rule = Rule.eval
 local lamp = 55
+local lamp2 = 55
 local sensor= 56
 
 rule("sensor:isOn => lamp:on") -- turn on lamp when sensor breached
+rule("sensor:isOn & 23:00..04:00 => lamp:on") -- turn on lamp when sensor breached between 23:00 and 04:00
+rule("$Presence=='home' => lamp:on") -- turn on lamp when global 'Presence' is set to 'home'
+rule("$Presence=='home' & sunset..23:00 => lamp:on") -- turn on lamp when global 'Presence' is set to 'home' between sunset and 23:00
+rule("lamp:value => lamp2:value=lamp:value") -- set lamp2's value to whatever lamp is changed to.
+rule("sensor:isOn & 20:00..00:00 => lamp:value=99") -- turn on lamp max when sensor breached
+rule("sensor:isOn & 20:00..04:00 => lamp:value=30") -- turn on lamp dimmed when sensor breached
 ```
 ***
 ## Warning if door is open
