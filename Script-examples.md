@@ -13,6 +13,14 @@ rule("@sunrise+15 => lamp:off") -- turn off lamp 15 min after sunset every day
 rule("@sunset-15 => lamp:on") -- turn on lamp 15 before sunset every day
 rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:00 and 14:00 every day
 ```
+## Running actions on triggers
+```Lua
+local rule = Rule.eval
+local lamp = 55
+local sensor= 56
+
+rule("sensor:isOn => lamp:on") -- turn on lamp when sensor breached
+```
 ***
 ## Warning if door is open
 This example checks if a door is open for 10min and then sends push messages every 10min for five times
