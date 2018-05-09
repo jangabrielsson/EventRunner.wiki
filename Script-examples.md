@@ -13,6 +13,7 @@ rule("@sunrise+00:15 => lamp:off") -- turn off lamp 15 min after sunset every da
 rule("@sunset-00:15 => lamp:on") -- turn on lamp 15 before sunset every day
 rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:00 and 14:00 every day
 ```
+***
 ## Running actions on triggers
 ```Lua
 local rule = Rule.eval
@@ -27,6 +28,17 @@ rule("$Presence=='home' & sunset..23:00 => lamp:on") -- turn on lamp when global
 rule("lamp:value => lamp2:value=lamp:value") -- set lamp2's value to whatever lamp is changed to.
 rule("sensor:isOn & 20:00..00:00 => lamp:value=99") -- turn on lamp max when sensor breached
 rule("sensor:isOn & 00:00..04:00 => lamp:value=30") -- turn on lamp dimmed when sensor breached
+```
+***
+## Including Lua functions in scripts
+```Lua
+local rule, define = Rule.eval, Util.defvar
+local phone = 201
+define('test',function test(a,b) return a+b end)
+rule("2+test(4,5)*2")
+=> 20
+define('api',api) -- include api.get,api.put,...
+rule("@07:00 => phone:msg=api.get('/weather').WeatherCondition") -- Send weather condition every morning to phone
 ```
 ***
 ## Warning if door is open
