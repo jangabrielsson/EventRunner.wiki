@@ -17,7 +17,7 @@ rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:
 ```Lua
 local rule = Rule.eval
 local lamp = 55
-local lamp2 = 55
+local lamp2 = 57
 local sensor= 56
 
 rule("sensor:isOn => lamp:on") -- turn on lamp when sensor breached
