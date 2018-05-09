@@ -26,7 +26,7 @@ rule("$Presence=='home' => lamp:on") -- turn on lamp when global 'Presence' is s
 rule("$Presence=='home' & sunset..23:00 => lamp:on") -- turn on lamp when global 'Presence' is set to 'home' between sunset and 23:00
 rule("lamp:value => lamp2:value=lamp:value") -- set lamp2's value to whatever lamp is changed to.
 rule("sensor:isOn & 20:00..00:00 => lamp:value=99") -- turn on lamp max when sensor breached
-rule("sensor:isOn & 20:00..04:00 => lamp:value=30") -- turn on lamp dimmed when sensor breached
+rule("sensor:isOn & 00:00..04:00 => lamp:value=30") -- turn on lamp dimmed when sensor breached
 ```
 ***
 ## Warning if door is open
