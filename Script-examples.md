@@ -62,7 +62,7 @@ define('test',function test(a,b) return a+b end)
 rule("2+test(4,5)*2")
 => 20
 define('api',api) -- include api.get,api.put,...
-rule("@07:00 => phone:msg=api.get('/weather').WeatherCondition") -- Send weather condition every morning to phone
+rule("@07:00 => phone:msg=log('Weather today is %s',api.get('/weather').WeatherCondition)") -- Send weather condition every morning to phone
 ```
 ***
 ## Warning if door is open
