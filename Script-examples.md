@@ -30,6 +30,30 @@ rule("sensor:isOn & 20:00..00:00 => lamp:value=99") -- turn on lamp max when sen
 rule("sensor:isOn & 00:00..04:00 => lamp:value=30") -- turn on lamp dimmed when sensor breached
 ```
 ***
+### Action when conditions have been true for a period of time
+```Lua
+local rule = Rule.eval
+local lamp = 55
+local door = 57
+local sensor= 56
+local floorSensor = {56,88,89}
+local floorSpots = {77,78,79}
+local phone = 201
+
+-- Send message to phone when door been open for 10min
+rule("for(00:10,door:breached) => phone:msg='Door has been open 10min'")
+-- Send message to phone when door been open for 10min, and repeat sending message very 10min until door closes
+rule("for(00:10,door:breached) => phone:msg='Door has been open 10min'; repeat()")
+-- Send message to phone when door been open for 10min, and repeat every 10min, for 5 times
+rule("for(00:10,door:breached) => phone:msg='Door has been open 10min'; repeat(5)")
+
+-- Turn off lamp when sensor been safe for 5min and lamp is on
+rule("for(00:05,sensor:safe & lamp:isOn) => lamp:off")
+-- Turn off lamp between 20:00 and 04:00 when sensor been safe for 5min and lamp is on
+rule("for(00:05,sensor:safe & lamp:isOn) & 20:00..04:00 => lamp:off")
+-- Turn off spots between 00:00 and 04:00 when all sensors are safe for 5min and some spots are on
+rule("for(00:05,floorSensors:safe & floorSpots:isOn) & 00:00..04:00 => lamp:off")
+```
 ## Including Lua functions in scripts
 ```Lua
 local rule, define = Rule.eval, Util.defvar
