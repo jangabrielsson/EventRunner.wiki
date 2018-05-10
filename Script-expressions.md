@@ -26,7 +26,7 @@ Rule.eval("#property{deviceID=kitchen.lamp, value='$>0'} => log('kitchen lamp va
 Rule.eval("#loop{value='$i<10'} => log('value=%s',i); post(#loop{value=i+1},+/00:01)")
 Rule.eval("post(#loop{value=1})")  
 ```
-* DeviceID/Globals expression triggering rules. Any other rule with a left hand side containing expression(s) deqaling with deviceIDs or fibaro globals will be called when those IDs and/or globals change state.
+* DeviceID/Globals expression triggering rules. Any other rule with a left hand side containing expression(s) dealing with deviceIDs or fibaro globals will be called when those IDs and/or globals change state.
 ```Lua
 Rule.eval("kitchen.lamp:isOn => log('kitchen lamp value=%s',kitchen.lamp:value)")
 ```  
