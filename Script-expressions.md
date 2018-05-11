@@ -99,6 +99,8 @@ Grammar
 * `ostime`. Return os.time(). Ex. `ostime()`
 * `daily`. Function for specifying daily event in left hand side of rules. Takes a time or array of times.
 * `@`. Unary operator version of `daily`. Ex. `@10:00 => log("Hello!")`
+* `schedule`. Function for for repeating a rule at intervals. Ex. `schedule(00:10) => log('Hello!')`runs the rule every 10min.
+* `@@`. Unary operator version of `schedule`. Ex. `@@00:10 => log("Hello!")`
 * `:last`. Return seconds since device last changed. 
 * `:on`. Turn on light(s). Ex. `55:on`, `{55,66,77}:on`
 * `:isOn`. Return true if (any) values of IDs are >0. Ex. `55:isOn`, `{55,66,77}:isOn`
