@@ -118,6 +118,30 @@ Third rule sets inBathroom to false if door is opened. We don't know if someone 
 
 Fourth rule sets inBathroom to true if door is closed within 3 seconds from sensor being breached.
 ***
+## Simple presence simulation
+```Lua
+  local rule = Rule.eval
+  rule("sensors={99,98,97}; door=88; home=true")
+  rule("lamps={22,33,44,55}")
+   
+  rule("sensors:breached => || door:safe >> home=true; post(#home)")
+  rule("door:breached => home=false; post(#home)")
+  rule("for(00:30,sensors:safe & door:safe) => || home==false >> home=true; post(#away)")
+
+  rule("#home => sim=false; log('Stopping presence simulation')")
+  rule("#away => || !sim >> sim=true; post(#sim); log('Starting presence simulation')")
+
+  rule("#sim => || sim >> lamp=lamps[rnd(1,4)]; lamp:toggle; post(#sim,ostime()+rnd(00:05,00:30))")
+  
+  -- Test Presence logic
+  rule("wait(t/13:00); door:on") -- Door open
+  rule("wait(t/13:01); door:off") -- Door close, simulation starts in 30min
+  rule("wait(t/18:00); door:on")  -- Home again, simulation stopped
+  rule("wait(t/18:00:30); 99:on") -- Sensor breached
+  rule("wait(t/18:00:10); door:off") -- Door closed
+  rule("wait(t/18:01); 99:off") -- Sensor safe
+```
+***
 ## Turning of lights at Earth hour
 Rule that schedules events 4 years into the future to turn off light at EarthHour...
 ```Lua
