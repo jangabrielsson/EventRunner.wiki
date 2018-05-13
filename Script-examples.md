@@ -1,8 +1,8 @@
 Examples
 ## Running actions on specific times
 ```Lua
-local rule = Rule.eval
-local lamp = 55
+local rule, define = Rule.eval, Util.defvar
+define('lamp', 55)
 
 rule("@10:00 => lamp:off") -- turn off lamp every day at 10
 rule("@10:00 & lamp:isOn => lamp:off") -- turn off lamp every day at 10 if it is on
@@ -16,10 +16,10 @@ rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:
 ***
 ## Running actions on triggers
 ```Lua
-local rule = Rule.eval
-local lamp = 55
-local lamp2 = 57
-local sensor= 56
+local rule, define = Rule.eval, Util.defvar
+define('lamp', 55)
+define('lamp2', 57)
+define('sensor', 56)
 
 rule("sensor:isOn => lamp:on") -- turn on lamp when sensor breached
 rule("sensor:isOn & 23:00..04:00 => lamp:on") -- turn on lamp when sensor breached between 23:00 and 04:00
@@ -32,13 +32,13 @@ rule("sensor:isOn & 00:00..04:00 => lamp:value=30") -- turn on lamp dimmed when 
 ***
 ### Action when conditions have been true for a period of time
 ```Lua
-local rule = Rule.eval
-local lamp = 55
-local door = 57
-local sensor= 56
-local floorSensor = {56,88,89}
-local floorSpots = {77,78,79}
-local phone = 201
+local rule, define = Rule.eval, Util.defvar
+define('lamp', 55)
+define('door', 57)
+define('sensor', 56)
+define('floorSensor', {56,88,89})
+define('floorSpots', {77,78,79})
+define('phone', 201)
 
 -- Send message to phone when door been open for 10min
 rule("for(00:10,door:breached) => phone:msg='Door has been open 10min'")
@@ -57,7 +57,7 @@ rule("for(00:05,floorSensors:safe & floorSpots:isOn) & 00:00..04:00 => lamp:off"
 ## Including Lua functions in scripts
 ```Lua
 local rule, define = Rule.eval, Util.defvar
-local phone = 201
+define('phone',201)
 define('test',function test(a,b) return a+b end)
 rule("2+test(4,5)*2")
 => 20
