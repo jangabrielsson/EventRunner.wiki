@@ -1,5 +1,5 @@
-First off I really recommend setting up an IDE off-line to test and debug scenes created with the framework before deploying them on the HC2.
-* A recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
+First off I really recommend setting up an IDE off-line to test and debug scenes created with the framework on a PC/Mac before deploying them on the HC2.
+* I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
 * Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also have a tutorial how to setup ZeroBrane.
 * Download 'EventRunner.lua', 'EventRunnerDebug.lua', and 'test_rules1.lua' and put them in your working directory
 * Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'test_rules1.lua' file. Play around with enabling other scenarios in that file.
