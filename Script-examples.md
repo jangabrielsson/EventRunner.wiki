@@ -12,6 +12,10 @@ rule("@10:00 & $Presence=='away' => lamp:off") -- turn off lamp every day at 10 
 rule("@sunrise+00:15 => lamp:off") -- turn off lamp 15 min after sunset every day
 rule("@sunset-00:15 & wday('sat-sun') => lamp:on") -- turn on lamp 15 before sunset every weekend
 rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:00 and 14:00 every day
+
+rule("@@00:05 => log('Hello!')") -- logs Hello! every 5min
+-- call waterFlowers function every 4th hour at weekends if Presence=='away'
+rule("@@04:00 & wday('sat-sun') & $Presence=='away' => waterFlowers()") 
 ```
 ***
 ## Running actions on triggers
