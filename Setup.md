@@ -79,3 +79,7 @@ function main()
 end
 <Rest of the framework code>
 ```
+The user defined event handlers or rules goes in the main function in the beginning of the file.
+A lot of design has gone into being able to run the framework on a PC/Mac for debugging and make it behave as on the HC2. It saves a lot of time and improves the chance that the HC2 will stay up. With _REMOTE set to true the rules will call fibaro functions via the API so lamps are turned on/off etc. Be aware though that if running on _speedtime, lamps will flicker…    
+So, debug the rules on a PC/Mac and when they behave as expected copy the framework/scene to the HC2 and test it out there. However, it is not possible to speed timers etc there.   
+The framework makes heavy use of ‘setTimeout’ and I have a feeling that the HC2 not always behave well when stopping/restarting a scene with many active timers… just a feeling, but better be safe. I’m running on 4.160 and my HC2 has 63 days uptime…
