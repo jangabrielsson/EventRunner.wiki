@@ -1,4 +1,5 @@
-This framework allows for an 'alternative' way to program/design scenes for the Fibaro home automation system. The system allows users to design 'scenes' and 'virtual devices' (VDs) in Lua. This framework is only for scenes.
+Home automation rules fr Fibaro HC2.
+This framework is way to combine schedulers with trigger rules within a single scene. It is an 'event' based model where rules can be written in either Lua or a home made "script language", or a mix of both. The framework allows the coder to work within a single scene instance and not bother about multiple scene instances being triggered. This means that a scene can keep state in local Lua variables and not having to rely on Fibaro globals to remember things between scene invocations. This also means that the scene is always running while active, however it is very conservative on systems resources. Things that need to be remembered between restarts of the scene/HC2 need of course to be stored somewhere permanently using Fibaro globals.
 
 Scenes on the Fibaro HC2 is typically invoked by declaring device triggers in the header.
 Ex
