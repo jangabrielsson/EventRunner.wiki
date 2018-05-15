@@ -104,7 +104,7 @@ We also set the variable to true if someone close the door just after (< 3 secs)
 Rule.eval("for(00:10,bathroom.sensor:safe &bathroom.door:value) => not(inBathroom)&bathroom.lamp:off")
 Rule.eval("bathroom.sensor:breached => bathroom.door:safe & inBathroom=true ; bathroom.lamp:on")
 Rule.eval("bathroom.door:breached => inBathroom=false")
-Rule.eval("bathroom.door:safe & bathroom.sensor:last<=3 => inBathroom=true")
+Rule.eval("bathroom.door:safe & bathroom.sensor:breached & bathroom.sensor:last<=3 => inBathroom=true")
 
 -- Test bathroom rules
 Rule.eval("wait(t/15:30); bathroom.door:value=1") -- open door
