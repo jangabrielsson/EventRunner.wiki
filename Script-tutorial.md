@@ -53,7 +53,7 @@ function main()
   Event.post({type='shell', _sh=true})
 end
 ```
-This is a rule that every 10min stops and reads in an expression from the console and executes it. If run in an IDE with `_speedtime` set there is no 10min wait, but it gives time to other rules to execute. If run in realtime I would advise to set the `post`interval t0 `+/00:00:02`, e.g. 2sec. Even more daring set the `_REMOTE`flag to true in `EventRunnerDebug.lua`to actually carry out the commands on devices on the HC2, kind of remote controlling lamps from a shell... In the example below we don't and the fibre commands are just logged to the console.
+This is a rule that every 10min stops and reads in an expression from the console and executes it. If run in an IDE with `_speedtime` set there is no 10min wait, but it gives time to other rules to execute. If run in realtime I would advise to set the `post`interval to `+/00:00:02`, e.g. 2sec. Even more daring set the `_REMOTE`flag to true in `EventRunnerDebug.lua`to actually carry out the commands on devices on the HC2, kind of remote controlling lamps from a shell... In the example below we don't and the fibaro commands are just logged to the console.
 ```Lua
 Fri May 04 04:32:06 Demo - EventRunner v0.999
 Fri May 04 04:32:06 Loading rules
