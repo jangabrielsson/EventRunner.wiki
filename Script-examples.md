@@ -146,7 +146,7 @@ Fourth rule sets inBathroom to true if door is closed within 3 seconds from sens
   rule("wait(t/18:01); 99:off") -- Sensor safe
 ```
 ***
-## Turning of lights at Earth hour
+## Turning off lights at Earth hour
 Rule that schedules events 4 years into the future to turn off light at EarthHour...
 ```Lua
     Rule.eval("lights={td.lamp_roof,lr.lamp_roof_sofa}",true)
