@@ -166,12 +166,18 @@ There is a rule syntax for running actions at specific intervals that almost loo
 Rule.eval("@@00:15 => day('wed-sat') & checkWater()") -- check water every 15min on wed-sat
 ```
 ## Functions 
-User defined functions like 'checkWater' above is just local variables bound to Lua functions. Ex.
+User defined functions like 'checkWater' above is just script variables bound to Lua functions. Ex.
 ```Lua
 local function myFun(a,b) return a+b end
 Util.setvar('myFun',myFun)
 Rule.eval("2*myFun(4,5)+1")
 =>20
+``` 
+If the function is a Lua global function, there is no need to declare it with Util.setvar. Script variables that are not found in the script engine is searched for in Lua's global _ENV table, where global variables and functions are available.
+```Lua
+function myFun2(a,b) return a*b end
+Rule.eval("2*myFun2(4,5)+1")
+=>41
 ``` 
 There is also a rudimentary script function syntax (that may change in the future)
 ```Lua
