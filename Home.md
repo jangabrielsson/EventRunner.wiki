@@ -3,7 +3,7 @@ This framework is way to combine schedulers and trigger rules within a single sc
 
 The goal with the script syntax has been to be able to concisely express typical scheduling/triggering logic needed in my own home automation system; Things that need to happen at specific times. Things that need to be done because of triggers in the systems. And things that should happen if some conditions are true for a given time.
 Rules also need to be able to take into considerations additional conditions like day of week, values of global or local variables etc. More about the script language [here](https://github.com/jangabrielsson/EventRunner/wiki/Script-expressions)
-
+##The problem
 Scenes on the Fibaro HC2 is typically invoked by declaring device triggers in the header.
 Ex
 ```
@@ -28,7 +28,7 @@ When the state of the declared devices changes state the scene is invoked:
 The '%% autostart' tells the scene to respond to triggers
 
 Every time a scene is triggered, a new instance of the scene is spawned, something that makes it difficult to "remember" state between scene invocations. There are global Fibaro variables that can be set and retrieved but they are a bit cumbersome to use.
-
+##The solution
 This framework takes care of transforming a new scene instances to 'timer threads' in the intial scene instances. The model is based on events being posted to user defined 'event handlers'
 
 ![](https://github.com/jangabrielsson/EventRunner/blob/master/Events_101.png)
