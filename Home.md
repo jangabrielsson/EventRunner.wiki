@@ -64,4 +64,4 @@ The other advantage with `post` is that if a 'simulated' fibaro event is posted 
 ```Lua
 Event.post({type='property', deviceID=55, value='1'},"t/11:00")
 ```
-This will send a property trigger for device 55 at 10:00 today. The eventhandler in the previous example will react and log that the light was turned on.
+This will send a property trigger for device 55 at 11:00 today. The eventhandler in the previous example will react and log that the light was turned on.
