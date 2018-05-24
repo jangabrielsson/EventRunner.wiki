@@ -36,6 +36,23 @@ Event.post(<event>[,<time>])
 ```Lua
 Event.schedule(<time>,<action>[,<options>])
 ```
+This function is a convenience function to create event loops.
+```Lua
+Event.schedule("n/00:00",function(env) Log(LOG.LOG,"PING!") end)
+```
+will log "PING" at midnight every day
+```Lua
+Event.schedule("+/01:00",function(env) Log(LOG.LOG,"PING!") end)
+```
+will log "PING" every 60min during the day.
+'options' is an optional table with one or more additional arguments.
+{start=<true/false>, cond=<function>, name=<string>}   
+If 'start' is true the loop will execute the action at start. Otherwise "+/01:00" will run the action the next hour for the first time.   
+'cond' is a function that can be used as a filter for when the action should be run. E.g. if something should be done every hour if a local lua variable 'doIt' is true:
+```Lua
+Event.schedule("+/01:00",function(env) Log(LOG.LOG,"PING!") end,{cond=function() return doIt==true end})
+```
+'name' is a string that should be used to identify this loop when debugging.
 ***
 ## Event.cancel
 ```Lua
