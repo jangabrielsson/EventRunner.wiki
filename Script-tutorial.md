@@ -190,7 +190,7 @@ There are some more built-in functions/statements that are useful.
 ```Lua
 Rule.eval($Presence=='away' || 21:00..09:00 >> log('away at night')|| 09:00-21:00 >> log('away at day')")
 ```
-`|| <expr> >> <statements>" should be read like a chain-able 'if-then'. The snag is that the ';' can not be used to end the 'if-then' statement as the 'then' part can be a list of statements separated by ';'. To overcome that there is a 'double-stop', ';;' that can be used. Ex.
+`|| <expr> >> <statements>` should be read like a chain-able 'if-then'. The snag is that the ';' can not be used to end the 'if-then' statement as the 'then' part can be a list of statements separated by ';'. To overcome that there is a 'double-stop', ';;' that can be used. Ex.
 ```Lua
 Rule.eval("55:isOn => $Presence=='home' || 21:00..09:00 >> checkWater() ;; log('home')")
 ```
