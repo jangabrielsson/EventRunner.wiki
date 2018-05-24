@@ -31,15 +31,15 @@ So this allows you to handle events, so what? Well always running in the same in
 ```
 Event.event({type='event', event = {data = {deviceId=56, keyId='$key'}}}, 
   function(env)
-    if env.p.key == 1 then a = 1
-    elseif env.p.key == 2 and a == 1 and env.last < 2 then a = 2
-    elseif env.p.key == 3 and a == 2 and env.last < 2 then 
-      fibaro:debug("Sequence 1-2-3 pressed")
+    if env.p.key == '1' then a = 1
+    elseif env.p.key == '2' and a == 1 and env.last <= 2 then a = 2
+    elseif env.p.key == '3' and a == 2 and env.last <= 2 then 
+      fibaro:debug("Sequence 1-2-3 pressed with max 2sec inbetween")
     else a = -1 end
   end)
 ```
 'a' is just a local Lua variable keeping its value between, in this case 3, event invocations.... 
-'env.last' is the time in seconds since the event was last invoked.   
+'env.last' is the time in seconds since the event was last invoked.      
  
 Recieving events is all good, but being able to post your own events makes things even more interestings, and actually turns it into a programming model...
 ```
@@ -49,7 +49,14 @@ Event.post(event,time)
 "10:00" representing 10.00 in seconds , e.g. 10*3600+0*60
 "+/10:00" representing 10 hours from now.
 "n/10:00" representing the next 10.00 o'clock. Called after 10.00, it becomes 10.00 the next day.
-"Sunset" represents sunset hour. "Sunset+10" and "Sunset-10" allowed, likewise for "Sunrise"
+"Sunset" represents sunset hour. "Sunset+10" and "Sunset-10" allowed, likewise for "Sunrise"   
+
+Trying out the key press handler above we could post like this:
+```
+Event.post({type='event', event = {data = {deviceId=56, keyId='1'}}},"+/00:00:01") 
+Event.post({type='event', event = {data = {deviceId=56, keyId='2'}}},"+/00:00:03") 
+Event.post({type='event', event = {data = {deviceId=56, keyId='3'}}},"+/00:00:05") 
+```
 
 Specifying delays like this allows for scheduling events to happen in the future, the base for 'loops' and schedulers...
 If time is omitted the event is posted immediatly.
