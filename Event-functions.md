@@ -63,6 +63,7 @@ cancel an Event.post given the reference. If the post is already posted, this do
 local ref = Event.post({type='foo'},"n/00:00") -- post event at midnight
 ...
 Event.cancel(ref) -- Changed my mind...
+```
 ***
 ## Event.postRemote
 ```Lua
