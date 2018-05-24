@@ -8,7 +8,7 @@ Event.event(<event>,<action>)
 e.g. `{type='property', deviceID=58, propertyName='value'}`.  
 `<action>` is a Lua function that should be called when an event is received matching the first argument.  
 e.g. `function(env) fibaro:debug("Ding!") end`  
-Functions take one argument, and 'environment' with context info.  
+Functions take one argument, an 'environment' with context info.  
 An event handler that turns on lamp with id 77 when motion sensor with id 58 is triggered would look like this
 ```Lua
 Event.event({type='property', deviceID=58, propertyName='value'},
