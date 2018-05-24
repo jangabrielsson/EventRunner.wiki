@@ -58,6 +58,11 @@ Event.schedule("+/01:00",function(env) Log(LOG.LOG,"PING!") end,{cond=function()
 ```Lua
 Event.cancel(<postRef>)
 ```
+cancel an Event.post given the reference. If the post is already posted, this does nothing.
+```Lua
+local ref = Event.post({type='foo'},"n/00:00") -- post event at midnight
+...
+Event.cancel(ref) -- Changed my mind...
 ***
 ## Event.postRemote
 ```Lua
