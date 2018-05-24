@@ -111,7 +111,7 @@ Left hand side or the right hand side can contain more conditions to further spe
 @sunrise+00:15 & day('last')&month('jan-jun' => log('Sunrise+15min last day of the month in January to June')
 @sunset-00:10 & $Presence>0 => room.lamp:on; log('Sunset and at home, turning on lamp')
 ```
-Right hand side of rules are <statements>. A statement can be an <expr> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; a:on")`
+Right hand side of rules are \<statements\>. A statement can be an \<expr\> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; a:on")`
 
 ## Trigger rules
 Rules that don't contain 'daily' have their left-hand side scanned for uses of deviceIDs or fibaro globals and time interval tests '..'. All IDs and globals found are used as triggers to run the rule, i.e. any state change the IDs or globals. For intervals, the starting time end the ending time+1 are also triggers. Ex.
