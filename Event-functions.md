@@ -12,13 +12,13 @@ Functions take one argument, an 'environment' with context info.
 An event handler that turns on lamp with id 77 when motion sensor with id 58 is triggered would look like this
 ```Lua
 Event.event({type='property', deviceID=58, propertyName='value'},
-           function(env) if fibaro:getValue(58,'value')>'0' then fibaro:call(58,'turnOn') end end)
+           function(env) if fibaro:getValue(58,'value')>'0' then fibaro:call(77,'turnOn') end end)
 ```
 In this case we check if the sensor was breached and then turn on the light.  
 The framework is helpful and complements the Fibaro event above with a 'value' field before handing it over to the event handler. It also allows for 'constraint' pattern in the matching event. E.g.
 ```Lua
 Event.event({type='property', deviceID=58, value='$>0'},
-           function(env) fibaro:call(58,'turnOn') end)
+           function(env) fibaro:call(77,'turnOn') end)
 ```
 This handler only matches if the value is above '0' so the handler can safely turn on the light when called without having to check the sensor value. Constraints can be '>', '<', '>=', '<=', '~='. The check can be against a numeric value or a string. For checks with equality no constraint operator is needed as fields are matched with each other.
 ```Lua
