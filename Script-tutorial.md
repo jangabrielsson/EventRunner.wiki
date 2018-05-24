@@ -158,10 +158,13 @@ When we in the last expression post the event '#test{val=42}' (at 10:00) the fir
 Assume something needs to be done every 15min on some specific days
 ```Lua
 Rule.eval("#check => day('wed-sat') & checkWater() ; post(#check,+/00:15)")
-Rule.eval("post('#check")')
+Rule.eval("post('#check")') -- start the loop/check
 ```
-First rule triggers on an incoming {type='check'} event, tests if it is the right day, if so calls the checkWater function and then posts the event again in 15min. This will trigger the rule again and we have a loop checking the water every 15min. The second statement just makes the initial post to get things going. (I may probably extend the script language with a primitive for 'repeats')
-
+First rule triggers on an incoming {type='check'} event, tests if it is the right day, if so calls the checkWater function and then posts the event again in 15min. This will trigger the rule again and we have a loop checking the water every 15min. The second statement just makes the initial post to get things going.  
+There is a rule syntax for running actions at specific intervals that almost look like 'dailys';
+```Lua
+Rule.eval("@@00:15 => day('wed-sat') & checkWater()") -- check water every 15min on wed-sat
+```
 ## Functions 
 User defined functions like 'checkWater' above is just local variables bound to Lua functions. Ex.
 ```Lua
