@@ -46,7 +46,7 @@ Recieving events is all good, but being able to post your own events makes thing
 Event.post(event,time)
 ```
 'event' is a Lua key/value table (with at least the mandatory 'type' key). Time is a either an absolute time, number, seconds since 1970 e.g.  'os.time()' or a string;
-"10:00" representing 10.00 in seconds , e.g. 10**3600+0**60   
+"10:00" representing 10.00 in seconds , e.g. 10\*3600+0\*60   
 "+/10:00" representing 10 hours from now.   
 "n/10:00" representing the next 10.00 o'clock. Called after 10.00, it becomes 10.00 the next day.   
 "Sunset" represents sunset hour. "Sunset+10" and "Sunset-10" allowed, likewise for "Sunrise"     
