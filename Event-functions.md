@@ -69,20 +69,22 @@ Event.cancel(ref) -- Changed my mind...
 ```Lua
 Event.postRemote(<SceneID>,<event>)
 ```
-This post an event to another scene. If the scene is running the EventRunner framework the event will be posted there. Other scenes will get it with fibaro:args().
-To implement a 'ping' function to make sure that another scene is alive could be implemented like this. First the watching scene that checks if scene 'scene2' is alive
+This post an event to another scene. If the scene is running the EventRunner framework the event will be posted there. Other scenes will get it with fibaro:args().   
+To implement a 'ping' function to make sure that another scene is alive could be done like this. First the watching scene that checks if scene 'scene2' is alive
 ```Lua
-lastPong = osTime()
+local lastPong = osTime()
+local scene2 = 77
 Event:event({type='check'},function(env)
-   if osTime()-lastPong >= 2*60 then
+   if osTime()-lastPong > 2*60+15 then -- No answer 
      Log(LOG.LOG,"Scene %s not answering, restarting scene",scene2)
-     fibaro:killScenes(scene2)
-     fibaro:startScene(scene2)
+     fibaro:killScenes(scene2) -- Kill the scene to be sure
+     fibaro:startScene(scene2) -- ..and restart it
    end
-   Event.postRemote(scene2,{type='ping'})
-   Event.post({type='check',"+/00:02") -- check every 2 minutes
+   Event.postRemote(scene2,{type='ping'}) -- Send ping to scene
+   Event.post({type='check',"+/00:02")    -- check again in 2 minutes
    end)
-Event.event({type='pong'},function(env) lastPong=osTime() end)
+Event.event({type='pong'},function(env) lastPong=osTime() end) -- Receive 'pong'
+Event.post({type='check'}) -- start pinging
 ```
 Then we have scene2 that answers 'ping' requests. A received remote event has a '._from' field with the scene that sent the event. This makes it convenient to respond to the sender
 ```Lua
