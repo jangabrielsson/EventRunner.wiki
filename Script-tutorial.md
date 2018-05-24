@@ -87,7 +87,7 @@ local conf = json.decode(fibaro:getGlobalValue(_deviceTable))
 for var, val in pairs(conf.dev) do Util.setvar(var,val) end
 Rule.eval("room.lamp:isOn")
 ```
-Fibre's global variables are specified with a `$` prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
+Fibaro's global variables are specified with a `$` prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
 ```
 Rule.eval("$Presence")
 => 1
@@ -96,6 +96,8 @@ Rule.eval("$Presence")
 => 2
 ```
 ## Daily rules
+So, only expressions are not that useful, we want rules that trigger on times and devices that change states.   
+
 Rule with a `daily(<time>)` or `daily({<time1>,...})` (or shorthand `@<time>`) are treated as daily rules and is run every day at the time(s) specified. Ex.
 ```
 @10:00 => log('10 o'clock')
