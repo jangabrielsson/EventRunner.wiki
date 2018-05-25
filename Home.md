@@ -68,7 +68,7 @@ Event.post({type='property', deviceID=55, value='1'},"t/11:00")
 ```
 This will send a property trigger for device 55 at 11:00 today. The eventhandler in the previous example will react and log that the light was turned on.   
 
-To make it even more convenient, a script language is provided that can be used to define rules. Scripts are lua strings that are interpreted by Rule.eval(). The above examples with script rules would look like;
+To make it even more convenient, a script language is provided that can be used to define rules. Scripts are lua strings that are interpreted by Rule.eval(). The above event examples written with script rules would look like;
 ```Lua
 Rule.eval("55:value>0 => 44:on")
 Rule.eval("65:power<10 => log('Power less than 10')")
