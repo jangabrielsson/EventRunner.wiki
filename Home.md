@@ -66,4 +66,18 @@ The other advantage with `post` is that if a 'simulated' fibaro event is posted 
 ```Lua
 Event.post({type='property', deviceID=55, value='1'},"t/11:00")
 ```
-This will send a property trigger for device 55 at 11:00 today. The eventhandler in the previous example will react and log that the light was turned on.
+This will send a property trigger for device 55 at 11:00 today. The eventhandler in the previous example will react and log that the light was turned on.   
+
+To make it even more convenient, a script language is provided that can be used to define rules. Scripts are lua strings that are interpreted by Rule.eval(). The above examples with script rules would look like;
+```Lua
+Rule.eval("55:value>0 => 44:on")
+Rule.eval("65:power<10 => log('Power less than 10')")
+Rule.eval("$TimeOfDay=='Day' => log('It's daytime!')")
+
+Util.defvar('counter',0)
+Rule.eval("55:value>0 => counter=counter+1; log('Light turned on %s times',counter); 44:on")
+
+Rule.eval("@@00:10 => log('Ding!')") -- Log 'Ding!' every 10 minute
+
+Rule.eval("wait(t/11:00); 55:on") -- turn on light at 11:00 today
+```
