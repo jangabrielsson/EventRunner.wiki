@@ -1,7 +1,7 @@
 First off I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
 * I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
 * Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also have a tutorial how to setup ZeroBrane.
-* Download '[EventRunner.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunner.lua)', '[EventRunnerDebug.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunnerDebug.lua)', ’[example_rules.lua](https://github.com/jangabrielsson/EventRunner/blob/master/example_rules.lua)', and ’[devicemap.data](https://github.com/jangabrielsson/EventRunner/blob/master/devicemap.data.lua)’ and and put them in your working directory
+* Download '[EventRunner.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunner.lua)', '[EventRunnerDebug.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunnerDebug.lua)', ’[example_rules.lua](https://github.com/jangabrielsson/EventRunner/blob/master/example_rules.lua)', and ’[devicemap.data](https://github.com/jangabrielsson/EventRunner/blob/master/devicemap.data)’ and and put them in your working directory
 * Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'example_rules.lua' file. Play around with enabling other scenarios in that file.
 
 There are a few variables in the 'EventRunner.lua' that affect the execution.
