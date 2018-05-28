@@ -70,13 +70,11 @@ Grammar
 <expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <timeExpr> | <addr>
 <expr> ::= <expr> <oper> <expr> | - <expr> | ( <expr> )
 <expr> ::= fn(<var>,...,<var>) <statements> end
-<expr> ::= <expr>[<expr>]
 <expr> ::= <expr> ? <expr> : <expr> -- not implemented yet...
 <call> ::= <fun>(<expr>, ..., <expr>) | <var>(<expr>, ..., <expr>) | (<expr>)(<expr>, ..., <expr>)
 <statements> ::= statement [ ; <statements> ]
 <statement> ::= <expr>
 <statement> ::= || <expr> >> <statements> {|| <expr> >> <statements>} [;;]
-<cmd> ::= <expr> | <expr> => <statements> | def <var>(<var>,...,<var>) -> <statements> end
 <rule> ::= @<time> [& <expr>] => <statements> | @{<time>, ..., <time>} [& <expr>} => <statements>
 <rule> ::= @@<time> [& <expr>] => <statements> 
 <rule> ::= <expr> => <statements> 
