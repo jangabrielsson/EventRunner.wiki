@@ -69,8 +69,9 @@ function main()
     end)
 
    -- ...or use the Rule syntax
-   Rule.eval("@sunrise => dev.back.lamp:on")
-   Rule.eval("@sunset => dev.back.lamp:off")
+   Util.defvars(dev)
+   Rule.eval("@sunrise => back.lamp:on")
+   Rule.eval("@sunset => back.lamp:off")
 
    -- Optional error handler, if you want to deal with errors
    Event.event({type='error'},function(env) local e = env.event -- catch errors and print them out
