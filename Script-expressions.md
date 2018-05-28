@@ -62,9 +62,12 @@ Grammar
 <symbol> ::= (a-zA-Z) (a-zA-Z_0-9)
 <global> ::= $<symbol> 
 <var> ::= <symbol>
+<event> ::= #<symbol>{<symbol>=<expr>,...,<symbol>=<expr>}
 <constant> ::= 'now' | 'midnight' | 'sunrise' | 'sunset' | 'true' | 'false' | 'nil' | '{}' 
+<time> ::= HH:MM | HH:MM:SS | YYYY/mm/DD/HH:MM | YYYY/mm/DD/HH:MM:SS
+<timeExpr> ::= <time> | +/<time> | n/<time> | t/<time> 
 <oper> ::= + | - | * | / | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : | ! | @
-<expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <time> | <addr>
+<expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <timeExpr> | <addr>
 <expr> ::= <expr> <oper> <expr> | - <expr> | ( <expr> )
 <expr> ::= fn(<var>,...,<var>) <statements> end
 <expr> ::= <expr>[<expr>]
@@ -74,6 +77,10 @@ Grammar
 <statement> ::= <expr>
 <statement> ::= || <expr> >> <statements> {|| <expr> >> <statements>} [;;]
 <cmd> ::= <expr> | <expr> => <statements> | def <var>(<var>,...,<var>) -> <statements> end
+<rule> ::= @<time> [& <expr>] => <statements> | @{<time>, ..., <time>} [& <expr>} => <statements>
+<rule> ::= @@<time> [& <expr>] => <statements> 
+<rule> ::= <expr> => <statements> 
+<rule> ::= <event> => <statements> 
 ```
 
 * `<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `a=42; print(a)`
