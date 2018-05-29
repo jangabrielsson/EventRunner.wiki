@@ -80,11 +80,11 @@ Eval:myLamp:isOn
 ```
 Last example sets a variable, `myLamp` to 55 and used that in the following expressions. Variables are declared when they are first used. They can also be declared outside the script in Lua to setup variables. Useful for bringing in a home table etc.
 ```Lua
-Util.setvar('myLamp',55)
+Util.defvar('myLamp',55)
 Rule.eval("myLamp:on")
 local conf = json.decode(fibaro:getGlobalValue(_deviceTable))
 --- assuming a structure of type {dev:{room:{lamp:66,door=77}...
-for var, val in pairs(conf.dev) do Util.setvar(var,val) end
+for var, val in pairs(conf.dev) do Util.defvar(var,val) end
 Rule.eval("room.lamp:isOn")
 ```
 Fibaro's global variables are specified with a `$` prefix. Ex. `$Presence`is equal to `fibaro:getGlobalValue('Presence')`
@@ -169,11 +169,11 @@ Rule.eval("@@00:15 => day('wed-sat') & checkWater()") -- check water every 15min
 User defined functions like 'checkWater' above is just script variables bound to Lua functions. Ex.
 ```Lua
 local function myFun(a,b) return a+b end
-Util.setvar('myFun',myFun)
+Util.defvar('myFun',myFun)
 Rule.eval("2*myFun(4,5)+1")
 =>20
 ``` 
-If the function is a Lua global function, there is no need to declare it with Util.setvar. Script variables that are not found in the script engine is searched for in Lua's global _ENV table, where global variables and functions are available.
+If the function is a Lua global function, there is no need to declare it with Util.edfvar. Script variables that are not found in the script engine is searched for in Lua's global _ENV table, where global variables and functions are available.
 ```Lua
 function myFun2(a,b) return a*b end
 Rule.eval("2*myFun2(4,5)+1")
