@@ -11,7 +11,7 @@ Rule.eval("2+2*3*(2+2)")
 Rule.eval("2 < 3 & 5 >= 4")
 => true
 ```
-Time can be HH: or HH:MM:SS and is translated to seconds internally, but s convenient way to express time in scripts.
+Time can be expressed as HH:MM or HH:MM:SS and is translated to seconds internally, but is a convenient way to express time in scripts.
 ```Lua
 Rule.eval("01:30")
 => 5400
