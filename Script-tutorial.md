@@ -5,10 +5,17 @@ Rule.eval("<expression> => <statements>")
 e.g. a rule contains the '=>' keyword. Rule.eval called on expressions/statements witout '=>' are just executed and returning the result. Useful for setting up values and/or give immediate commands to devices.  
 Let's start with some expressions.
 ## Expressions
-```
+```Lua
 Rule.eval("2+2*3*(2+2)")
 => 26
 Rule.eval("2 < 3 & 5 >= 4")
+=> true
+```
+Time can be HH: or HH:MM:SS and is translated to seconds internally, but s convenient way to express time in scripts.
+```Lua
+Rule.eval("01:30")
+=> 5400
+Rule.eval("11:30+05:40 == 17:10")
 => true
 ```
 From now on `Rule.eval` is excluded in the examples. 
