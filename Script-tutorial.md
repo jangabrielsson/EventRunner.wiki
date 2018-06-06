@@ -33,7 +33,7 @@ turns on the light for device 55 and 66. Other functions available are:
 * `{55,66}:isAllOn`, like the above but all lamps have to be on. On a single device it behaves like `:isOn`
 * `55:off`, `55:isOff`. `55:isAnyOff`, is the corresponding functions for setting/testing if devices are turned off.
 * `55:value`, return the device id value property. Calls `fibaro:get(55,'value')`. `{55,66}:value` returns a table with the IDs values. Ex. `{55,66}:value => {'0','1'}`
-* `55:lux`, `55:temp`, are identical to `55:value` but more descriptive if lux or temperature values are accessed. `55:safe`, `55:breached` are the same as `55:off` and `55:isOn` respective but more descriptive when dealing with sensors.
+* `55:lux`, `55:temp`, are identical to `55:value` but more descriptive if lux or temperature values are accessed. `55:safe`, `55:breached` are the same as `55:isOff` and `55:isOn` respective but more descriptive when dealing with sensors.
 * `55:toggle`, toggle the light, if it's turned on it's turned off etc.
 * `55:scene`, return the 'sceneActivation' property of a device. 
 * `55:last`, return seconds since the device last changed state.
