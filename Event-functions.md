@@ -37,10 +37,10 @@ Time formats are:
 * "+/HH:MM[:SS]", Event.post({type='test'},"+/10:00") posts event in 10 hours from now.
 * "t/10:00", Event.post({type='test'},"t/10:00") posts event (t)oday at 10:00. 
 * "n/10:00", Event.post({type='test'},"n/10:00") posts event (n)ext time. today at 10.00AM if called before (or at) 10.00AM else 10:00AM next day
-* "sunset", Event.post({type='test'},"sunset") posts event at sunset (today)
-* "sunrise", Event.post({type='test'},"sunrise") posts event at sunrise (today)
-* "sunset+10", Event.post({type='test'},"sunrise+10") posts event at sunrise+10min (today)
-* "sunset-10", Event.post({type='test'},"sunrise-10") posts event at sunrise-10min (today)
+* "t/sunset", Event.post({type='test'},"sunset") posts event at sunset (today)
+* "t/sunrise", Event.post({type='test'},"sunrise") posts event at sunrise (today)
+* "t/sunset+10", Event.post({type='test'},"sunrise+10") posts event at sunrise+10min (today)
+* "t/sunset-10", Event.post({type='test'},"sunrise-10") posts event at sunrise-10min (today)
 ***
 ## Event.schedule
 ```Lua
