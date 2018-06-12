@@ -33,7 +33,7 @@ Event.post(<event>[,<time>])
 ```
 Post an event immediately or at a time in the future.
 Time formats are:
-* <number>, milliseconds epoc. Event.post({type='test'},osTime()) is the same as posting the event immediately.
+* '<number>', milliseconds epoc. Event.post({type='test'},osTime()) is the same as posting the event immediately.
 * "+/10:00", Event.post({type='test'},"+/10:00") posts event in 10 hours from now.
 * "t/10:00", Event.post({type='test'},"t/10:00") posts event (t)oday at 10:00. 
 * "n/10:00", Event.post({type='test'},"n/10:00") posts event (n)ext time. today at 10.00AM if called before (or at) 10.00AM else 10:00AM next day
