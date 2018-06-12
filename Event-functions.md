@@ -31,7 +31,7 @@ Event.event({type='global', name='TimeOfDay', value='Night'},
 ```Lua
 Event.post(<event>[,<time>])
 ```
-Post an event immediately or at a time in the future.
+Post an event immediately if `<time>` parameter is omitted or at a time in the future.
 Time formats are:
 * `<number>`, milliseconds epoc. Event.post({type='test'},osTime()) is the same as posting the event immediately.
 * "+/10:00", Event.post({type='test'},"+/10:00") posts event in 10 hours from now.
