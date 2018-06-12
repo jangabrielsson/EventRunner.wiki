@@ -2,7 +2,7 @@ Script rules comes in 3 flavors. Event pattern rules, Daily rules, and Trigger r
 ```
 Rule.eval("<expression> => <statements>")
 ```
-e.g. a rule contains the '=>' keyword. Rule.eval called on expressions/statements witout '=>' are just executed and returning the result. Useful for setting up values and/or give immediate commands to devices.  
+e.g. a rule contains the '=>' keyword. Rule.eval called on expressions/statements without '=>' are just executed and returning the result. Useful for setting up values and/or give immediate commands to devices.  
 Let's start with some expressions.
 ## Expressions
 ```Lua
@@ -61,7 +61,7 @@ function main()
   Event.post({type='shell', _sh=true})
 end
 ```
-This is a rule that every 10min stops and reads in an expression from the console and executes it. If run in an IDE with `_speedtime` set there is no 10min wait, but it gives time to other rules to execute. If run in realtime I would advise to set the `post`interval to `+/00:00:02`, e.g. 2sec. Even more daring set the `_REMOTE`flag to true in `EventRunnerDebug.lua`to actually carry out the commands on devices on the HC2, kind of remote controlling lamps from a shell... In the example below we don't and the fibaro commands are just logged to the console.
+This is a rule that every 10min stops and reads in an expression from the console and executes it. If run in an IDE with `_speedtime` set there is no 10min wait, but it gives time to other rules to execute. If run in realtime I would advise to set the `post`interval to `+/00:00:02`, e.g. 2sec. Even more daring set the `_REMOTE` flag to true in `EventRunnerDebug.lua` to actually carry out the commands on devices on the HC2, kind of remote controlling lamps from a shell... In the example below, we don't and the fibaro commands are just logged to the console.
 ```Lua
 Fri May 04 04:32:06 Demo - EventRunner v0.999
 Fri May 04 04:32:06 Loading rules
@@ -113,20 +113,20 @@ Rule with a `daily(<time>)` or `daily({<time1>,...})` (or shorthand `@<time>`) a
 @sunrise+00:10 & @sunset-00:10 => log('Sunrise or sunset')
 ```
 The first rule is run at 10:00 every day. The second at sunset+15min, and the last will be run both at sunrise+10min and sunset-10min. They all call the function `log`that also can take arguments and format like Lua's `string.format`. Ex. `log('%a+%b=&c',4,5,4+5)`  
-Left hand side or the right hand side can contain more conditions to further specify if the action on the right hand side should be carried out).
+Left-hand side or the right hand side can contain more conditions to further specify if the action on the right-hand side should be carried out).
 ```
 @10:00 & wday('mon-wed,sun') => log('10 o'clock Monday,Tuesday,Wednesday, or Sunday')
 @sunrise+00:15 & day('last')&month('jan-jun' => log('Sunrise+15min last day of the month in January to June')
 @sunset-00:10 & $Presence>0 => room.lamp:on; log('Sunset and at home, turning on lamp')
 ```
-Right hand side of rules are \<statements\>. A statement can be an \<expr\> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; a:on")`
+Right hand side of rules are \<statements\>. A statement can be an \<expr\> or some other specific commands, separated with a semi-colon ';'. This is only allowed on the right-hand side of a rule, or in 'non-rules'. Ex. `Rule.eval("a=77; a:on")`
 
 ## Trigger rules
 Rules that don't contain 'daily' have their left-hand side scanned for uses of deviceIDs or fibaro globals and time interval tests '..'. All IDs and globals found are used as triggers to run the rule, i.e. any state change the IDs or globals. For intervals, the starting time end the ending time+1 are also triggers. Ex.
 ```Lua
 66:isOn & $Presence>0 => log('lamp on and at home')
 ```
-This will identify deviceID 66 and global 'Presence' and whenever they change state the rule will be called. The whole rule will be run so if 66 is not on or 'Presence' is not greater than 0, the right hand statement will not be executed.   
+This will identify deviceID 66 and global 'Presence' and whenever they change state the rule will be called. The whole rule will be run so if 66 is not on or 'Presence' is not greater than 0, the right-hand statement will not be executed.   
 For this to work the ID 66 and global 'Presence' need to be declared in the header of the scene like normal scenes, or the EventRunner framework will not be notified about the state changes...   
 The reason for using intervals as triggers are that an expression like this:
 ```Lua
@@ -158,9 +158,9 @@ Rule.eval("post(#test{val=42},t/10:00)")
 => Value is 42
 => Value is 42
 ```
-Event rules can only have a single event on the left hand side, no other test/expressions. Additional test/conditions need to be carried out on the right hand side.
+Event rules can only have a single event on the left-hand side, no other test/expressions. Additional test/conditions need to be carried out on the right-hand side.
 The first rule in the example sets up a handler that matches events of type `{type='test', val=42}`. 
-In the second rule, 'val' can match any value but we have specified that it should bind the variable 'x' to whatever actual value 'val' has. ('$' is used here to mark a constraint in matching, and has nothing to do with fibaro globals).
+In the second rule, 'val' can match any value but we have specified that it should bind the variable 'x' to whatever actual value 'val' has. ('$' is used here to mark a constraint in matching and has nothing to do with fibaro globals).
 In the third rule, 'x' is bound to the value of 'val' but we have an additional constraint that val has to be > 52.
 When we in the last expression post the event '#test{val=42}' (at 10:00) the first and the second handler will be triggered. 'x' can conveniently be used as a local variable in the rule. This allows the script expressions to be easily used together with the Event.event/Event.post primitives in the base framework.   
 Assume something needs to be done every 15min on some specific days
