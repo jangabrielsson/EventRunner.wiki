@@ -1,4 +1,4 @@
-EventRunner for HC2.
+EventRunner for HC2.   
 This framework is way to combine schedulers and trigger rules within a single scene. It is an 'event' based model where rules can be written in either Lua or a homemade "script language", or a mix of both. The framework allows the coder to work within a single scene instance and not bother about multiple scene instances being triggered. This means that a scene can keep state in local Lua variables and not having to rely on Fibaro globals to remember things between scene invocations. This also means that the scene is always running while active, however it is very conservative on systems resources. Things that need to be remembered between restart of the scene/HC2 need of course to be stored somewhere permanently e.g. using Fibaro globals.
 
 The goal with the script syntax has been to be able to concisely express typical scheduling/triggering logic needed in my own home automation system; Things that need to happen at specific times. Things that need to be done because of triggers in the systems. And things that should happen if some conditions are true for a given time.
