@@ -1,6 +1,6 @@
 First off I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
 * I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
-* Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also have a tutorial how to setup ZeroBrane.
+* Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also has a tutorial how to setup ZeroBrane.
 * Download '[EventRunner.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunner.lua)', '[EventRunnerDebug.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunnerDebug.lua)', ’[example_rules.lua](https://github.com/jangabrielsson/EventRunner/blob/master/example_rules.lua)', and ’[devicemap.data](https://github.com/jangabrielsson/EventRunner/blob/master/devicemap.data)’ and and put them in your working directory
 * Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'example_rules.lua' file. Play around with enabling other scenarios in that file.
 
@@ -84,5 +84,5 @@ The user defined event handlers or rules goes in the main function in the beginn
 
 A lot of design has gone into being able to run the framework on a PC/Mac for debugging and make it behave as on the HC2. It saves a lot of time and improves the chance that the HC2 will stay up. With _REMOTE set to true the rules will call fibaro functions via the API so lamps are turned on/off etc. Be aware though that if running on _speedtime, lamps will flicker…    
 
-So, debug the rules on a PC/Mac and when they behave as expected copy the framework/scene to the HC2 and test it out there. However, it is not possible to speed timers etc there.   
+So, debug the rules on a PC/Mac and when they behave as expected copy the framework/scene to the HC2 and test it out there. However, it is not possible to speed timers on the HC2.   
 The framework makes heavy use of ‘setTimeout’ and I have a feeling that the HC2 not always behave well when stopping/restarting a scene with many active timers… just a feeling, but better be safe. I’m running on 4.160 and my HC2 has 63 days uptime…
