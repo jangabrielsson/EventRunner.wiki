@@ -56,7 +56,7 @@ rule("for(00:05,sensor:safe & lamp:isOn) => lamp:off")
 -- Turn off lamp between 20:00 and 04:00 when sensor been safe for 5min and lamp is on
 rule("for(00:05,sensor:safe & lamp:isOn) & 20:00..04:00 => lamp:off")
 -- Turn off spots between 00:00 and 04:00 when all sensors are safe for 5min and some spots are on
-rule("for(00:05,floorSensors:safe & floorSpots:isOn) & 00:00..04:00 => lamp:off")
+rule("for(00:05,floorSensors:safe & floorSpots:isOn) & 00:00..04:00 => floorSpots:off")
 ```
 ## Including Lua functions in scripts
 ```Lua
