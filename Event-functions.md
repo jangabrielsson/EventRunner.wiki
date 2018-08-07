@@ -29,6 +29,7 @@ Event.event({type='global', name='TimeOfDay', value='Night'},
 
 ***
 ## Event.post
+Posting an event.
 ```Lua
 Event.post(<event>[,<time>])
 ```
@@ -44,6 +45,7 @@ Time formats are:
 * "t/sunset-10", Event.post({type='test'},"sunrise-10") posts event at sunrise-10min (today)
 ***
 ## Event.schedule
+Schedule recurring user defined events.
 ```Lua
 Event.schedule(<time>,<action>[,<options>])
 ```
@@ -66,6 +68,7 @@ Event.schedule("+/01:00",function(env) Log(LOG.LOG,"PING!") end,{cond=function()
 'name' is a string that should be used to identify this loop when debugging.
 ***
 ## Event.cancel
+Cancel a posted event.
 ```Lua
 Event.cancel(<postRef>)
 ```
@@ -77,6 +80,7 @@ Event.cancel(ref) -- Changed my mind...
 ```
 ***
 ## Event.postRemote
+Post an event to another scene.
 ```Lua
 Event.postRemote(<SceneID>,<event>)
 ```
