@@ -45,7 +45,7 @@ function main()
    Event.event({type='global', name='TimeOfDay', value='Day'}, function(e) Log(LOG.LOG,"It's daytime!") end)
 end
 ```
-Handlers are defined in a 'main()' function. The above example registers a handler for an incoming event for a device (i.e. sensor) that if the value is above 0, will call the action that turns on device 44 (i.e. light) The magic is that all event handlers are invoked in the same initial scene instance which allows for local variables to be used. Ex.
+Handlers are defined in a 'main()' function. The above example registers a handler for an incoming event for a device (i.e. sensor) that if the value is above 0, will call the action that turns on device 44 (i.e. light). The magic is that all event handlers are invoked in the same initial scene instance which allows for local variables to be used. Ex.
 ```
 function main()
    local counter = 0
@@ -53,9 +53,9 @@ function main()
          function(e) counter=counter+1; Log(LOG.LOG,"Light turned on %s times",counter) fibaro:call(44,'turnOn'))
 end
 ```
-Something that would be impossible in the normal model as each 'handler' would be called in a new instance.
+This would be impossible in the normal model as each 'handler' would be called in a new instance.
 
-Events are table structures with a 'type' key, which is true for Fibaro's own events. However, the framework allows for posting user defined events with 'Event.post(event[,time])' The optional 'time' parameter specifies a time in the future that the event should be posted (if omitted it is posted immediately). This turn the framework into a programming model. Ex. (main() is omitted in the examples from now)
+Events are table structures with a 'type' key, similar to Fibaro's own events. However, the framework allows for posting user defined events with 'Event.post(event[,time])' The optional 'time' parameter specifies a time in the future that the event should be posted (if omitted it is posted immediately). This turn the framework into a programming model. Ex. (main() is omitted in the examples from now)
 ```
 Event.event({type='loop'},
             function(e) Log(LOG.LOG,"Ding!") Event:post({type='loop'},"+/00:10") end)
