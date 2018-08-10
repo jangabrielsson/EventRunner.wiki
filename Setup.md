@@ -13,7 +13,7 @@ In 'EventRunnerDebug.lua' there are some more important variables. Note that Eve
 * _REMOTE. If set to true will use FibaroSceneAPI to call functions on HC2, else emulate them locally...
 * _MEM. If true adds memory usage info to log output.
 * _SPEEDTIME. If nil will run the clock in normal speed. If set to number of hours will speed through that many hours. Very convenient for debugging schedulers running over days... Ex. 24*7 will speed through 1 week.
-* _GUI. If true starts a GUI based on wxwidgets. Allows to start/stop the scene and set speedtime/realtime flags. Also allows to post events to the scene. Very convenient when debugging scenes. Posting events only makes sense if not running with _SPEEDTIME. Zerobrane for windows can run wxwidgets with Lua 5.2, but OSX (for now) need the interpreter to be set to 5.1.
+* _GUI. If true starts a GUI based on wxwidgets. Allows to start/stop the scene and set speedtime/realtime flags. Also allows to post events to the scene. Very convenient when debugging scenes. Posting events only makes sense if not running with _SPEEDTIME. Zerobrane can only run wxwidgets with Lua 5.1 for now, so need to set the interpreter to 5.1.
 * __fibaroSceneId. Set to scene ID. On the HC2 this variable is defined to the current scene's ID
 * hc2_user. HC2 credentials, used for api.x/FibaroSceneAPI calls
 * hc2_pwd. HC2 credentials, used for api.x/FibaroSceneAPI calls
