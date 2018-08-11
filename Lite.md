@@ -92,8 +92,11 @@ Some examples (we only show the `main()` part of the framework)
 Example code triggering on Fibaro remote keys 1-2-3 within 2x3seconds  
 ```
 local previousKey = nil
+local time = osTime() 
+
 function main(sourceTrigger)
   local event = sourceTrigger
+
   if event.type == 'event' then
     local keyPressed = event.event.data.keyId
     if keyPressed == 1 then 
@@ -111,3 +114,7 @@ function main(sourceTrigger)
 
 end -- main()
 ```
+Here we check if 1-2-3 is pressed on a fibaro KeyFob, with max 3 seconds between keypresses. We have 2 local variables that keep the state of the last key pressed and at what time. We need to declare them before the `main()` function so they survive between calls to `main()`.  
+  
+In the framework we can not use `fibaro:sleep()` as it stops everything and we can not receive events while sleeping. The way to do something after a specified amount of time is to start a timer that then carry out the action, e.g. `setTimout`.   
+The framework has a convenience function `post(event, time)` that sets up a timer that then calls the `main()` function. 
