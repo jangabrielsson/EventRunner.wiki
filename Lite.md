@@ -189,6 +189,23 @@ function main(sourceTrigger)
 end -- main()
 ```
 
-At start of the scene we go through all specified times and posts future events that we can trigger on. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we get the events on a daily basis.  
+At start of the scene we go through all specified times and posts future events that we can trigger on. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
   
-... 
+`post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
+```
+local ref = nil
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  if event.deviceID == 88 then
+    if fibaro:getValue(88,'value') > '0' then
+      if fibaro:getValue(99,'value') < '1' then fibaro:call(99,'turnOn') end
+      ref = cancel(ref) -- cancel timer
+    else
+      ref = post({type='call',f=function() printf("No movement for 2 minutes!") fibaro:call(99,'turnOff'); ref=nil end},minutes*60)
+    end
+  end
+
+end -- main()
+```
+
