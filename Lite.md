@@ -170,7 +170,8 @@ function main(sourceTrigger)
     post(event,24*60*60) -- Re-post the event next day at the same time.
   end
 
-  if event.type == 'autostart' or event.type == 'other' then -- setUp
+  -- setUp initial posts of daily events
+  if event.type == 'autostart' or event.type == 'other' then 
     local now = os.time()
     local t = osDate("*t")
     t.hour,t.min,t.sec = 0,0,0
@@ -187,3 +188,7 @@ function main(sourceTrigger)
 
 end -- main()
 ```
+
+At start of the scene we go through all specified times and posts future events that we can trigger on. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we get the events on a daily basis.  
+  
+... 
