@@ -151,7 +151,7 @@ function main(sourceTrigger)
 
 end -- main()
 ```
-Here we also check for sourceTriggers of type autostart` or `other` to only post the events at startup of the scene.  
+Here we also check for sourceTriggers of type `autostart` or `other` to only post our 'simulated' events at startup of the scene.  
   
 `post` is not only for debugging but is a way to drive the flow of the scene. Lets create a scene that does something at specific times of the day.
 ```
