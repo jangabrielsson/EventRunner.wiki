@@ -81,4 +81,5 @@ if _type == 'autostart' or _type == 'other' then
     _System.runOffline(function() main(_trigger) end) 
   end
 end
-```
+```  
+In a normal scene, you get a new instance of the scene when a trigger happens. You then look at the 'fibaro:getSourceTrigger' to determine what trigger happened and carry out the actions needed, and then the instance terminates. In the above model, 'the main()' functions gets called with every new sourceTrigger/, in the same scene instance. 
