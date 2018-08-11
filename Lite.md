@@ -214,3 +214,55 @@ end -- main()
 We also add an `call`event type that makes it easy to post a lua function to execute in the future.  
   
 It is possible to code the above example with `fibaro:sleep`but the advantage here is that we can easily duplicate the code in the same scene to look for different sensors and lamps - something that is tricky if we use `fibaro:sleep`. The only thing to be aware of is that we need different `ref` locals to keep track of the different posts we do. 
+```
+local ref1,ref2 = nil, nil
+local minutes1,minutes2 = 3,4
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  if event.deviceID == 88 then
+    if fibaro:getValue(88,'value') > '0' then -- sensor breached
+      if fibaro:getValue(99,'value') < '1' then fibaro:call(99,'turnOn') end -- turn on lamp, if off.
+      ref1 = cancel(ref1) -- cancel timer/post 
+    else -- else sensor safe, post future event to turn off the lamp
+      ref1 = post({type='call',f=function() printf("No movement within time!") fibaro:call(99,'turnOff'); ref1=nil end},minutes1*60)
+    end
+  end
+
+  if event.deviceID == 89 then
+    if fibaro:getValue(89,'value') > '0' then -- sensor breached
+      if fibaro:getValue(98,'value') < '1' then fibaro:call(98,'turnOn') end -- turn on lamp, if off.
+      ref2 = cancel(ref2) -- cancel timer/post 
+    else -- else sensor safe, post future event to turn off the lamp
+      ref2 = post({type='call',f=function() printf("No movement within time!") fibaro:call(98,'turnOff'); ref2=nil end},minutes2*60)
+    end
+  end
+
+  if event.type == 'call' then event.f() end -- Generic event for posting function calls
+
+end -- main()
+```
+The code does not conflict with each other, and we can add as many as we need. However, there is a pattern here that we can leverage.
+```
+local assocs={
+  {[88] = {lamp=99,time=3*60,ref=nil},
+  {[89] = {lamp=98,time=4*60,ref=nil}
+}
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  if assocs[event.deviceID] then
+    local id = event.deviceID
+    local lamp = assocs[id].lamp
+    if fibaro:getValue(id,'value') > '0' then -- sensor breached
+      if fibaro:getValue(lamp,'value') < '1' then fibaro:call(lamp,'turnOn') end -- turn on lamp, if off.
+      assocs[id].ref = cancel(assocs[id].ref) -- cancel timer/post 
+    else -- else sensor safe, post future event to turn off the lamp
+      assocs[id].ref = post({type='call',f=function() printf("No movement within time!") fibaro:call(lamp,'turnOff'); ref=nil end},assocs[id].time)
+    end
+  end
+
+  if event.type == 'call' then event.f() end -- Generic event for posting function calls
+
+end -- main()
+```
