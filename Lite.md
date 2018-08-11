@@ -119,7 +119,7 @@ Here we check if 1-2-3 is pressed on a fibaro KeyFob, with max 3 seconds between
 In the framework we can not use `fibaro:sleep()` as it stops everything and we can not receive events while sleeping. The way to do something after a specified amount of time is to start a timer that then carry out the action, e.g. `setTimout`.   
 The framework has a convenience function `post(event, time)` that sets up a timer that then calls the `main()` function. The `time`parameter is the number of seconds in the future this event will be posted to `main()`.   
    
-Having this we can write code to simulate keypress events (sourceTriggers) to see if the logic of the example above works.
+Having this we can add code to simulate keypress events (sourceTriggers) to see if the logic of the example above works.
 ```
 local previousKey = nil
 local time = osTime() 
