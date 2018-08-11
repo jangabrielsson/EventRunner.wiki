@@ -194,6 +194,7 @@ At start of the scene we go through all specified times and posts future events 
 `post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
 ```
 local ref = nil
+local minutes = 3
 function main(sourceTrigger)
   local event = sourceTrigger
 
@@ -202,10 +203,11 @@ function main(sourceTrigger)
       if fibaro:getValue(99,'value') < '1' then fibaro:call(99,'turnOn') end
       ref = cancel(ref) -- cancel timer
     else
-      ref = post({type='call',f=function() printf("No movement for 2 minutes!") fibaro:call(99,'turnOff'); ref=nil end},minutes*60)
+      ref = post({type='call',f=function() printf("No movement within time!") fibaro:call(99,'turnOff'); ref=nil end},minutes*60)
     end
   end
 
+  if event.type == 'call' then event.f() end -- Generic event for posting function calls
+
 end -- main()
 ```
-
