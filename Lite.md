@@ -211,3 +211,4 @@ function main(sourceTrigger)
 
 end -- main()
 ```
+We also add an `call`event type that makes it easy to post a lua function to execute in the future.
