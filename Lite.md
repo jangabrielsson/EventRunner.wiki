@@ -191,7 +191,7 @@ end -- main()
 
 At start of the scene we go through all specified times and posts future events that we can trigger on. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
   
-`post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
+`post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. `post` returns a reference that can be used to cancel the post if it has not expired. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
 ```
 local ref = nil
 local minutes = 3
@@ -199,10 +199,10 @@ function main(sourceTrigger)
   local event = sourceTrigger
 
   if event.deviceID == 88 then
-    if fibaro:getValue(88,'value') > '0' then
-      if fibaro:getValue(99,'value') < '1' then fibaro:call(99,'turnOn') end
-      ref = cancel(ref) -- cancel timer
-    else
+    if fibaro:getValue(88,'value') > '0' then -- sensor breached
+      if fibaro:getValue(99,'value') < '1' then fibaro:call(99,'turnOn') end -- turn on lamp, if off.
+      ref = cancel(ref) -- cancel timer/post 
+    else -- else sensor safe, post future event to turn off the lamp
       ref = post({type='call',f=function() printf("No movement within time!") fibaro:call(99,'turnOff'); ref=nil end},minutes*60)
     end
   end
@@ -211,4 +211,6 @@ function main(sourceTrigger)
 
 end -- main()
 ```
-We also add an `call`event type that makes it easy to post a lua function to execute in the future.
+We also add an `call`event type that makes it easy to post a lua function to execute in the future.  
+  
+It is possible to code the above example with `fibaro:sleep`but the advantage here is that we can easily duplicate the code in the same scene to look for different sensors and lamps - something that is tricky if we use `fibaro:sleep`. The only thing to be aware of is that we need different `ref` locals to keep track of the different posts we do. 
