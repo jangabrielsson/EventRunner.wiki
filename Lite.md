@@ -189,7 +189,7 @@ function main(sourceTrigger)
 end -- main()
 ```
 
-At start of the scene we go through all specified times and posts future events that we can trigger on. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
+At start of the scene we go through all specified times and posts future events that we can trigger on. This is the only tricky part as wee need to understand if the next event happens today or if we passed the time and the next event will be the next day. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
   
 `post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. `post` returns a reference that can be used to cancel the post if it has not expired. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
 ```
