@@ -83,5 +83,6 @@ if _type == 'autostart' or _type == 'other' then
 end
 ```  
   
-In a normal scene, you get a new instance of the scene when a trigger happens. You then look at the `fibaro:getSourceTrigger` to determine what trigger happened and carry out the actions needed, and then the instance terminates.  
-The difference is that in the above model, `the main()` functions gets called with every new sourceTrigger, in the same scene instance. 
+In a normal scene, you get a new instance of the scene when a trigger happens. You then look at the `fibaro:getSourceTrigger` to determine what trigger happened and carry out the actions needed, and then the instance terminates. If you need to remember something between scene invocations you need to store it in a fibaro global variable.
+   
+The difference is that in the above framework, the `main()` function gets called with every new sourceTrigger, in the same scene instance(!). The advantage is that you can keep values in local lua variables between triggers. The way to think about this is that you have a scene that is continuously running and your `main()` function gets called with every new event that happens. This actually makes it much easier to do scenes that need coordinations between events, e.g. complex rules depending on multiple sensors and lights etc.
