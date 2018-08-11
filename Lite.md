@@ -117,4 +117,38 @@ end -- main()
 Here we check if 1-2-3 is pressed on a fibaro KeyFob, with max 3 seconds between keypresses. We have 2 local variables that keep the state of the last key pressed and at what time. We need to declare them before the `main()` function so they survive between calls to `main()`.  
   
 In the framework we can not use `fibaro:sleep()` as it stops everything and we can not receive events while sleeping. The way to do something after a specified amount of time is to start a timer that then carry out the action, e.g. `setTimout`.   
-The framework has a convenience function `post(event, time)` that sets up a timer that then calls the `main()` function. 
+The framework has a convenience function `post(event, time)` that sets up a timer that then calls the `main()` function. The `time`parameter is the number of seconds in the future this event will be posted to `main()`.   
+   
+Having this we can write code to simulate keypress events (sourceTriggers) to see if the logic of the example above works.
+```
+local previousKey = nil
+local time = osTime() 
+
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  if event.type == 'event' then
+    local keyPressed = event.event.data.keyId
+    if keyPressed == 1 then 
+      previousKey=1
+      time=osTime()
+      printf("key 1 pressed at %s",osDate("%X"))
+    elseif keyPressed == 2 and previousKey == 1 and osTime()-time <= 3 then
+      previousKey = 2
+      time=osTime()
+      printf("key 2 pressed at %s",osDate("%X"))
+    elseif keyPressed == 3 and previousKey == 2 and osTime()-time <= 3 then
+      printf("Key 3 pressed at %s, Keys 1-2-3 pressed within 2x3sec",osDate("%X"))
+    end
+  end
+
+ -- Test logic by posting key events in 3,5, and 7 seconds
+  if event.type=='autostart' or event.type=='other' then
+    post({type='event',event={data={keyId=1}}},3)
+    post({type='event',event={data={keyId=2}}},5)
+    post({type='event',event={data={keyId=3}}},7)
+  end
+
+end -- main()
+```
+Here we also check for sourceTriggers of type autostart` or `other` to only post the events at startup of the scene.
