@@ -155,13 +155,18 @@ Here we also check for sourceTriggers of type autostart` or `other` to only post
   
 `post` is not only for debugging but is a way to drive the flow of the scene. Lets create a scene that does something at specific times of the day.
 ```
-local times = {"09:30","13:10","17:00"}
+local times = {
+   {"09:30",function() fibaro:debug("Good morning!") end},
+   {"13:10",function() fibaro:debug("Lunch!") end},
+   {"17:00",function() fibaro:debug("Evening!") end}}
+
 function main(sourceTrigger)
   local event = sourceTrigger
 
   if event.type == 'time' then
     fibaro:debug("It's time "..event.time)
     -- carry out whatever actions...
+    event.action()
     post(event,24*60*60) -- Re-post the event next day at the same time.
   end
 
@@ -171,12 +176,12 @@ function main(sourceTrigger)
     t.hour,t.min,t.sec = 0,0,0
     local midnight = osTime(t) 
     for _,ts in ipairs(times) do
-       local h,m = ts:match("(%d%d):(%d%d)")
+       local h,m = ts[1]:match("(%d%d):(%d%d)")
        local tn = midnight+h*60*60+m*60
        if tn >= now then 
-          post({type='time',time=ts},tn-now) -- Later today
+          post({type='time',time=ts[1], action=ts[2]},tn-now) -- Later today
        else
-          post({type='time',time=ts},tn-now+24*60*60) -- Next day
+          post({type='time',time=ts[1], action=ts[2]},tn-now+24*60*60) -- Next day
        end
   end
 
