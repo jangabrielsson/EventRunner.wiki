@@ -112,7 +112,7 @@ Rule with a `daily(<time>)` or `daily({<time1>,...})` (or shorthand `@<time>`) a
 @sunset-00:15 => log('Soon sunset')
 @sunrise+00:10 & @sunset-00:10 => log('Sunrise or sunset')
 ```
-The first rule is run at 10:00 every day. The second at sunset+15min, and the last will be run both at sunrise+10min and sunset-10min. They all call the function `log`that also can take arguments and format like Lua's `string.format`. Ex. `log('%a+%b=&c',4,5,4+5)`  
+The first rule is run at 10:00 every day. The second at sunset+15min, and the last will be run both at sunrise+10min and sunset-10min. They all call the function `log`that also can take arguments and format like Lua's `string.format`. Ex. `log('%s+%s=&s',4,5,4+5)`  
 Left-hand side or the right hand side can contain more conditions to further specify if the action on the right-hand side should be carried out).
 ```
 @10:00 & wday('mon-wed,sun') => log('10 o'clock Monday,Tuesday,Wednesday, or Sunday')
