@@ -1,4 +1,4 @@
-EventRunnerLite is a scaled down version of the EventRunner framework. As such it may be easier to get started with and to get to understand the "single scene" and "events" model.
+EventRunnerLite is a scaled down version of the EventRunner framework. As such it may be easier to get started with and to get to understand the "single instance" and "events" model.
 The advantage with coding scenes in this style is that 
 * Scene can keep state in local lua variables between scene invocations/triggers
 * Easy to keep different rules/logic in the same scene without causing conflicts 
