@@ -170,12 +170,13 @@ local times = {
    {"09:30",function() fibaro:debug("Good morning!") end},
    {"13:10",function() fibaro:debug("Lunch!") end},
    {"17:00",function() fibaro:debug("Evening!") end}}
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
   local event = sourceTrigger
 
   if event.type == 'time' then
-    fibaro:debug("It's time "..event.time)
+    printf("It's time %s",event.time)
     -- carry out whatever actions...
     event.action()
     post(event,24*60*60) -- Re-post the event next day at the same time.
@@ -195,6 +196,7 @@ function main(sourceTrigger)
        else
           post({type='time',time=ts[1], action=ts[2]},tn-now+24*60*60) -- Next day
        end
+     end
   end
 
 end -- main()
@@ -328,7 +330,7 @@ end -- main()
 ```
 The presence detection part does not start the situation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. However, a breached sensor will cancel that post.   
 
-So, this example can also be combined with all the other examples in one big scene without causing conflicts. However, it is as easy to break parts of a scene apart and distribute them over many scenes.   
+So, this example can also be combined with all the other examples in one big scene without causing conflicts. However, it is also easy to break the scene apart and distribute them over many scenes.   
 `postRemote(sceneID,event)` is a version of post that sends an event to another scene. If that scene is running the framework the event will be delivered to the `main()` function as usual.   
 Lets split the presence/simulation apart. First the presence.
 ```
@@ -424,4 +426,4 @@ Ok, to summerize some of the advantages of the event/single scene model.
 * Because the scene is continuously running it doesn't matter if there is a heavy initialisation when the scene starts up (parsing HomeTables etc.) as it is only done once...
 * The framework has extensive support to run and debug the scene offline on a PC/Mac to get things right before deploying the scene on the HC2. Offline it is easy to simulate trigger/events to understand if the logic is correct, something that is not always easy to detect in a asynchronous environment...
    
-When coding in the `EventRunnerLite` framework for a while it can be a bit tedious with all the `if-then-else` inside the `main()` function to check for types of events. The full blown `EventRunner` framework changes the coding model a bit. Instead of `main()` being called for every new trigger/event, `main()` is only called once and inside `main()` event handlers are instead declared that will get the events as they arrive.
+When coding in the `EventRunnerLite` framework for a while it can be a bit tedious with all the `if-then-else` inside the `main()` function to check for types of events. The full blown `EventRunner`[Wiki](../../wiki/Home) framework changes the coding model a bit. Instead of `main()` being called for every new trigger/event, `main()` is only called once and inside `main()` event handlers are instead declared that will get the events as they arrive. When the event handler model is mastered it is time to move on to the script model...
