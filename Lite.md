@@ -31,12 +31,13 @@ if dofile then dofile("EventRunnerDebug.lua") end -- Support for running off-lin
 
 ---- Single scene instance, all fibaro triggers call main(sourceTrigger) ------------
 local count = 0
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
 
   if sourceTrigger.deviceID == 55 and fibaro:getValue(55,'value') < "1" then 
      count=count+1
-     fibaro:debug("deviceID 55 turned off "..count.." times")
+     printf("deviceID 55 turned off %s times",count)
   end
 
 end -- main()
