@@ -332,8 +332,8 @@ end -- main()
 The presence detection part does not start the simulation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. A breached sensor will cancel the "away" post. The presence parts reacts to the start/stop event by starting and stopping a loop that toggles lamps at random.   
 
 So, this example can also be combined with all the other examples in one big scene without causing conflicts. However, it is also easy to break the scene apart and distribute them over many scenes.   
-`postRemote(sceneID,event)` is a version of post that sends an event to another scene. If that scene is running the framework the event will be delivered to the `main()` function as usual.   
-Lets split the presence/simulation apart. First the presence.
+`postRemote(sceneID,event)` is a version of post that sends an event to another scene. If that scene is running the same framework the event will be delivered to the `main()` function as usual.   
+Lets split the presence/simulation apart. First the detection part.
 ```
 local presenceScene = 133
 local sensors = {[99]=true,[199]=true,[201]=true,[301]=true}
@@ -361,8 +361,8 @@ function main(sourceTrigger)
   end
 end -- main()
 ```
-The only thing we needed was to change the `post(event)` to `postRemote(presenceScene,event)`. That will send the event to  the presence scene (assume it has ID 133).   
-The presence scene does not have to change at all.
+The only thing we needed to change was the `post(event)` to `postRemote(presenceScene,event)`. That will send the event to  the presence scene (assume it has ID 133).   
+The simulation scene does not have to change at all.
 ```
 local lamps2 = {55,66,77}
 local ref4 = nil
