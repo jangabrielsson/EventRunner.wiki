@@ -268,48 +268,142 @@ end -- main()
 ```
 However, because we have this event driven approach, all of the examples above, the key fob checks, the scheduling of times, and the sensors and lamps can coexist in the same scene. That makes this model very powerful.   
    
-Another interesting thing that the framework supports is to easily send events between scenes.   
-Assume that we have a scene that detects presence in some way.
+Lets make an example of a presence simulation scene. First we have logic to see if any sensor is breached or all sensors have been safe for 10 minutes. Depending on what was detected it sends a `{type='presence', state='start'}`or a `{type='presence', state='stop'}` event that is picked up by another part of the scene that starts and stops a turning on and off lamps at random.
 ```
-local presenceScene = 133
 local sensors = {[99]=true,[199]=true,[201]=true,[301]=true}
-local breached, ref = false, nil
+local breached, ref3 = false, nil
+local lamps2 = {55,66,77}
+local ref4 = nil
+
 function main(sourceTrigger)
   local event = sourceTrigger
+
+  -- Presence detection
   if event.deviceID and sensors[event.deviceID] then
     local n = 0  -- count how many sensors are breached
     for id,_ in pairs(sensors) do if fibaro:getValue(id,'value') > '0' then n=n+1 end end
     if n > 0 and not breached then
       breached = true
-      ref = cancel(ref)
-      postRemote(presenceScene,{type='presence',state='stop'})
-    else if n == 0 and breached then
+      ref3 = cancel(ref3)
+      post({type='presence',state='stop'})
+    elseif n == 0 and breached then
       breached = false
-      ref = post({type='away'},10*60) -- Assume away if no breach in 10 minutes
+      ref3 = post({type='away'},10*60) -- Assume away if no breach in 10 minutes
     end
- end
+  end
 
- if event.type == 'away' then
-   postRemote(presenceScene,{type='presence',state='start'})
- end
+  if event.type == 'away' then
+    post({type='presence',state='start'})
+  end
+
+  -- Presence simulation
+  if event.type == 'presence' and event.state=='start' then
+    printf("Starting presence simulation")
+    post({type='simulate'})
+  end
+
+  if event.type == 'simulate' then
+    local id = lamps2[math.random(1,#lamps2)] -- choose a lamp
+    fibaro:call(id,fibaro:getValue(id,'value') > '0' and 'turnOff' or 'turnOn') -- toggle light
+    ref4 = post(event,math.random(5,15)*60) -- Run again in 5-15 minutes
+  end
+
+  if event.type=='presence' and event.state == 'stop' then
+    printf("Stopping presence simulation")
+    ref4 = cancel(ref4)
+  end
+```
+The presence detection part does not start the situation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. However, a breached sensor will cancel that post.   
+
+So, this example can also be combined with all the other examples in one big scene without causing conflicts. However, it is as easy to break parts of a scene apart and distribute them over many scenes.   
+`postRemote(sceneID,event)` is a version of post that sends an event to another scene. If that scene is running the framework the event will be delivered to the `main()` function as usual.   
+Lets split the presence/simulation apart. First the presence.
+```
+local presenceScene = 133
+local sensors = {[99]=true,[199]=true,[201]=true,[301]=true}
+local breached, ref3 = false, nil
+
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  -- Presence detection
+  if event.deviceID and sensors[event.deviceID] then
+    local n = 0  -- count how many sensors are breached
+    for id,_ in pairs(sensors) do if fibaro:getValue(id,'value') > '0' then n=n+1 end end
+    if n > 0 and not breached then
+      breached = true
+      ref3 = cancel(ref3)
+      postRemote(presenceScene,{type='presence',state='stop'})
+    elseif n == 0 and breached then
+      breached = false
+      ref3 = post({type='away'},10*60) -- Assume away if no breach in 10 minutes
+    end
+  end
+
+  if event.type == 'away' then
+    postRemote(presenceScene,{type='presence',state='start'})
+  end
 end -- main()
 ```
-This scene watches a set of sensors and if they are safe for 10 minutes assume that the house is empty. It then posts an event to the scene with id 133 that takes care of running a simulation of lamps turning on/off. If a sensor is breached it sens a corresponding event to the presence scene to stop.   
-The presence scene then looks like this.
+The only thing we needed was to change the `post(event)` to `postRemote(presenceScene,event)`. That will send the event to  the presence scene (assume it has ID 133).   
+The presence scene does not have to change at all.
 ```
-local lamps = {88,99,100}
-local ref = nil
+local lamps2 = {55,66,77}
+local ref4 = nil
+
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  -- Presence simulation
+  if event.type == 'presence' and event.state=='start' then
+    printf("Starting presence simulation")
+    post({type='simulate'})
+  end
+
+  if event.type == 'simulate' then
+    local id = lamps2[math.random(1,#lamps2)] -- choose a lamp
+    fibaro:call(id,fibaro:getValue(id,'value') > '0' and 'turnOff' or 'turnOn') -- toggle light
+    ref4 = post(event,math.random(5,15)*60) -- Run again in 5-15 minutes
+  end
+
+  if event.type=='presence' and event.state == 'stop' then
+    printf("Stopping presence simulation")
+    ref4 = cancel(ref4)
+  end
+end -- main()
+```
+This makes it convenient to distribute logic between scenes. In fact it is easy to do client/server type of models.
+```
+local mathServer = 134
 function main(sourceTrigger)
    local event = sourceTrigger
-   if event.type == 'presence' and event.state=='start' then
-     local id = lamps[math.random(1,#lamps)] -- choose a lamp
-     fibaro:call(id,fibaro:getValue(id,'value') > '0' and 'turnOff' or 'turnOn') -- toggle light
-     ref = post({type='start'},math.random(5,15)*60) -- Run again in 5-15 minutes
+
+   if event.type=='autostart' or event.type=='other' then
+     postRemote(mathServer,{type='add',val1=77, val2=88})
    end
 
-   if event.type=='presence' and event.type == 'stop' then
-     ref = cancel(ref)
+   if type == 'result' then printf("The sum of 77 and 88 is %s",event.result) end
+end - main()
+```
+-- mathServer
+function main(sourceTrigger)
+   local event = sourceTrigger
+
+   if event.type == 'add' then
+     postRemote(event._from,{type='result',result=event.val1+event.val2})
+   elseif event.type == 'diff' then
+     postRemote(event._from,{type='result',result=event.val1-event.val2})
    end
 end -- main()
 ```
-Note that the events looks like normal events sent to the '`main()' function.
+The trick is that `post` adds the sceneID of the calling scene to the event in the field `event._from`. The server can then just send the result back to the scene in the `event._from` field and thus serve any number of clients.
+Other uses for this is to implement a ping/pong model between scenes for a keep-alive logic.   
+   
+Ok, to summerize some of the advantages of the event/single scene model.   
+* Scene can keep state in local lua variables between scene invocations/triggers
+* Easy to keep different rules/logic in the same scene without causing conflicts 
+* Easy to distribute different rules/logic between scenes and allow them to communicate
+* Easy to schedule actions to do in the future - that can be easily cancelled if new information is gained.
+* Because the scene is continuously running it doesn't matter if there is a heavy initialisation when the scene starts up (parsing HomeTables etc.) as it is only done once...
+   
+When coding in the `EventRunnerLite` framework for a while it can be a bit tedious with all the `if-then-else` inside the `main()´ function to check for types of events. The full blown `EventRunner` framework changes the coding model a bit. Instead of `main()` being called for every new trigger/event, `main()` is only called once and inside `main()` event handlers are instead declared that will get the events as they arrive.
