@@ -1,5 +1,5 @@
 EventRunner for HC2.  
-(There is also an [EventRunnerLite](../wiki/Lite) framework with all the bells and whistles scaled down that may be a gentler introduction to the single-instance/event model of coding scenes)  
+(There is also an [EventRunnerLite](../wiki/Lite) framework with all the bells and whistles scaled down that may be a gentler introduction to the single-instance/event way of coding scenes)  
   
   
 This framework is a way to combine schedulers and trigger rules within a single scene instance. It is an 'event' based model where rules triggering on events can be written in either Lua or a homemade "script language", or a mix of both. The framework allows the programmer to work within a single scene instance and not bother about multiple scene instances being triggered. This means that a scene can keep state in local Lua variables and not having to rely on Fibaro globals to remember things between scene invocations. It also means that the scene is always running while active, however it's very conservative on systems resources. Things that need to be remembered between restarts of the scene/HC2 need of course to be stored somewhere permanently e.g. using Fibaro globals.
