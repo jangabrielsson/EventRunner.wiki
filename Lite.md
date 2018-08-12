@@ -5,6 +5,7 @@ The advantage with coding scenes in this style is that
 * Easy to distribute different rules/logic between scenes and allow them to communicate
 * Easy to schedule actions to do in the future - that can be easily cancelled if new information is gained.
 * Because the scene is continuously running it doesn't matter if there is a heavy initialisation when the scene starts up (parsing HomeTables etc.) as it is only done once...
+* The framework has extensive support to run and debug the scene offline on a PC/Mac to get things right before deploying the scene on the HC2...
    
 Below is the code with a simple example.
 
@@ -420,5 +421,6 @@ Ok, to summerize some of the advantages of the event/single scene model.
 * Easy to distribute different rules/logic between scenes and allow them to communicate
 * Easy to schedule actions to do in the future - that can be easily cancelled if new information is gained.
 * Because the scene is continuously running it doesn't matter if there is a heavy initialisation when the scene starts up (parsing HomeTables etc.) as it is only done once...
+* The framework has extensive support to run and debug the scene offline on a PC/Mac to get things right before deploying the scene on the HC2...
    
 When coding in the `EventRunnerLite` framework for a while it can be a bit tedious with all the `if-then-else` inside the `main()´ function to check for types of events. The full blown `EventRunner` framework changes the coding model a bit. Instead of `main()` being called for every new trigger/event, `main()` is only called once and inside `main()` event handlers are instead declared that will get the events as they arrive.
