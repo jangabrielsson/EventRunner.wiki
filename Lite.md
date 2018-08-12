@@ -401,6 +401,7 @@ function main(sourceTrigger)
    if type == 'result' then printf("The sum of 77 and 88 is %s",event.result) end
 end - main()
 ```
+```
 -- mathServer
 function main(sourceTrigger)
    local event = sourceTrigger
