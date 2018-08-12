@@ -329,7 +329,7 @@ function main(sourceTrigger)
   end
 end -- main()
 ```
-The presence detection part does not start the situation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. However, a breached sensor will cancel that post.   
+The presence detection part does not start the simulation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. However, a breached sensor will cancel that post.   
 
 So, this example can also be combined with all the other examples in one big scene without causing conflicts. However, it is also easy to break the scene apart and distribute them over many scenes.   
 `postRemote(sceneID,event)` is a version of post that sends an event to another scene. If that scene is running the framework the event will be delivered to the `main()` function as usual.   
