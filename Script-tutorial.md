@@ -239,10 +239,11 @@ Sometimes when the `for` expression becomes true, one wants to reset the timer t
 ```Lua
 Rule.eval("for(00:10,downstair.door:breached) => phone:msg='Door is open'; repeat()")
 ```
-This will log a message every 10min as long as the door is open. `repeat` returns the number of repetition it has currently done, and it takes an argument how many repeats it should do.
+This will log a message every 10min as long as the door is open. `repeat` returns the number of repetition it has currently done, and it can take an argument how many repeats it should do.
 ```Lua
 Rule.eval("for(00:10,downstair.door:breached) => phone:msg=log('Door is open for %s min',repeat(3)*10)")
 => Door is open for 10 min
 => Door is open for 20 min
 => Door is open for 30 min
 ```
+In this case it will only repeat 3 times, and the for-timer is not reset. However, the next time the for expression becomes  true it starts over again.
