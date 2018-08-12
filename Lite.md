@@ -19,7 +19,7 @@ counter
 --]]
 
 --[[
--- EventRunnerLight. Single scene instance framework
+-- EventRunnerLite. Single scene instance framework
 -- Copyright 2018 Jan Gabrielsson. All Rights Reserved.
 -- Email: jan@gabrielsson.com
 --]]
