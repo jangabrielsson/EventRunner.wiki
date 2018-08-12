@@ -1,4 +1,12 @@
 EventRunnerLite is a scaled down version of the EventRunner framework. As such it may be easier to get started with and to get to understand the "single scene" and "events" model.
+The advantage with coding scenes in this style is that 
+* Scene can keep state in local lua variables between scene invocations/triggers
+* Easy to keep different rules/logic in the same scene without causing conflicts 
+* Easy to distribute different rules/logic between scenes and allow them to communicate
+* Easy to schedule actions to do in the future - that can be easily cancelled if new information is gained.
+* Because the scene is continuously running it doesn't matter if there is a heavy initialisation when the scene starts up (parsing HomeTables etc.) as it is only done once...
+   
+Below is the code with a simple example.
 
 ```
 --[[
@@ -93,6 +101,7 @@ Example code triggering on Fibaro remote keys 1-2-3 within 2x3seconds
 ```
 local previousKey = nil
 local time = osTime() 
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
   local event = sourceTrigger
@@ -123,6 +132,7 @@ Having this we can add code to simulate keypress events (sourceTriggers) to see 
 ```
 local previousKey = nil
 local time = osTime() 
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
   local event = sourceTrigger
@@ -189,7 +199,7 @@ function main(sourceTrigger)
 end -- main()
 ```
 
-At start of the scene we go through all specified times and posts future events that we can trigger on. This is the only tricky part as wee need to understand if the next event happens today or if we passed the time and the next event will be the next day. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
+At start of the scene we go through all specified times and posts future events that we can trigger on. This is the only tricky part as we need to understand if the next event happens today or if we passed the time and the next event will be the next day. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
   
 `post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. `post` returns a reference that can be used to cancel the post if it has not expired. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it of if there is no breaches with a specified amount of time. Need to declare `88 value`in the scene header.
 ```
@@ -211,7 +221,7 @@ function main(sourceTrigger)
 
 end -- main()
 ```
-We also add an `call`event type that makes it easy to post a lua function to execute in the future.  
+We also add an `call` event type that makes it easy to post a lua function to execute in the future.  
   
 It is possible to code the above example with `fibaro:sleep`but the advantage here is that we can easily duplicate the code in the same scene to look for different sensors and lamps - something that is tricky if we use `fibaro:sleep`. The only thing to be aware of is that we need different `ref` locals to keep track of the different posts we do. 
 ```
@@ -274,6 +284,7 @@ local sensors = {[99]=true,[199]=true,[201]=true,[301]=true}
 local breached, ref3 = false, nil
 local lamps2 = {55,66,77}
 local ref4 = nil
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
   local event = sourceTrigger
@@ -312,6 +323,7 @@ function main(sourceTrigger)
     printf("Stopping presence simulation")
     ref4 = cancel(ref4)
   end
+end -- main()
 ```
 The presence detection part does not start the situation directly when all sensors are safe, rather it posts an "away" event 10 minutes into the future that starts the simulation. However, a breached sensor will cancel that post.   
 
@@ -350,6 +362,7 @@ The presence scene does not have to change at all.
 ```
 local lamps2 = {55,66,77}
 local ref4 = nil
+function printf(...) fibaro:debug(string.format(...)) end
 
 function main(sourceTrigger)
   local event = sourceTrigger
@@ -375,6 +388,8 @@ end -- main()
 This makes it convenient to distribute logic between scenes. In fact it is easy to do client/server type of models.
 ```
 local mathServer = 134
+function printf(...) fibaro:debug(string.format(...)) end
+
 function main(sourceTrigger)
    local event = sourceTrigger
 
