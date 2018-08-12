@@ -266,3 +266,50 @@ function main(sourceTrigger)
 
 end -- main()
 ```
+However, because we have this event driven approach, all of the examples above, the key fob checks, the scheduling of times, and the sensors and lamps can coexist in the same scene. That makes this model very powerful.   
+   
+Another interesting thing that the framework supports is to easily send events between scenes.   
+Assume that we have a scene that detects presence in some way.
+```
+local presenceScene = 133
+local sensors = {[99]=true,[199]=true,[201]=true,[301]=true}
+local breached, ref = false, nil
+function main(sourceTrigger)
+  local event = sourceTrigger
+  if event.deviceID and sensors[event.deviceID] then
+    local n = 0  -- count how many sensors are breached
+    for id,_ in pairs(sensors) do if fibaro:getValue(id,'value') > '0' then n=n+1 end end
+    if n > 0 and not breached then
+      breached = true
+      ref = cancel(ref)
+      postRemote(presenceScene,{type='presence',state='stop'})
+    else if n == 0 and breached then
+      breached = false
+      ref = post({type='away'},10*60) -- Assume away if no breach in 10 minutes
+    end
+ end
+
+ if event.type == 'away' then
+   postRemote(presenceScene,{type='presence',state='start'})
+ end
+end -- main()
+```
+This scene watches a set of sensors and if they are safe for 10 minutes assume that the house is empty. It then posts an event to the scene with id 133 that takes care of running a simulation of lamps turning on/off. If a sensor is breached it sens a corresponding event to the presence scene to stop.   
+The presence scene then looks like this.
+```
+local lamps = {88,99,100}
+local ref = nil
+function main(sourceTrigger)
+   local event = sourceTrigger
+   if event.type == 'presence' and event.state=='start' then
+     local id = lamps[math.random(1,#lamps)] -- choose a lamp
+     fibaro:call(id,fibaro:getValue(id,'value') > '0' and 'turnOff' or 'turnOn') -- toggle light
+     ref = post({type='start'},math.random(5,15)*60) -- Run again in 5-15 minutes
+   end
+
+   if event.type=='presence' and event.type == 'stop' then
+     ref = cancel(ref)
+   end
+end -- main()
+```
+Note that the events looks like normal events sent to the '`main()' function.
