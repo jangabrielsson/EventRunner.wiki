@@ -24,7 +24,7 @@ Assume that there is a light switch/dimmer with ID 55.
 55:on
 => true
 ```
-turns on the light with device ID 55. `:` is an operator that on the left hand side takes an ID (number), 55 in this case, or a table of IDs, and on the right hand side takes a 'function' that retrieves or sets a device ID property.
+This turns on the light with device ID 55. `:` is an operator that on the left hand side takes an ID (number), 55 in this case, or a table of IDs, and on the right hand side takes a 'function' that retrieves or sets a device ID property.
 ```
 {55,66}:on
 ```
@@ -38,7 +38,7 @@ turns on the light for device 55 and 66. Other functions available are:
 * `55:scene`, return the 'sceneActivation' property of a device. 
 * `55:last`, return seconds since the device last changed state.
 * `101:start`, and `101:stop`, start resp. stop the scene with ID 101, works with table of IDs also.  
-all of the above works with tables of IDs.  
+All of the above works with tables of IDs.  
 Properties X that are not recognized are sent to `fibaro:get(ID,X)`. Ex. `55:batteryLevel`works.  
   
 Some 'properties' can be set also.   
@@ -51,7 +51,7 @@ One way to play with this is to include the following as the only rule in `main(
 ```Lua
 function main()
   Event.event({type='shell'},function(env)
-      io.write("Eval:") expr = io.read()
+      io.write("Eval> ") expr = io.read()
       if expr ~= 'exit' then
         print(string.format("=> %s",tojson(Rule.eval(expr))))
         Event.post({type='shell', _sh=true},'+/00:10')
@@ -67,23 +67,23 @@ Fri May 04 04:32:06 Demo - EventRunner v0.999
 Fri May 04 04:32:06 Loading rules
 Fri May 04 04:32:06 Scene running
 Fri May 04 04:32:06 Sunrise 06:00, Sunset 18:00
-Eval:88:on
+Eval> 88:on
 Fri May 04 04:32:21 fibaro:call(88,'turnOn')
 => true
-Eval:{77,88}:on
+Eval> {77,88}:on
 Fri May 04 04:42:33 fibaro:call(77,'turnOn')
 Fri May 04 04:42:33 fibaro:call(88,'turnOn')
 => true
-Eval:{200,201}:msg='Hello!'
+Eval> {200,201}:msg='Hello!'
 Fri May 04 04:53:10 fibaro:call(200,'sendPush', 'Hello!')
 Fri May 04 04:53:10 fibaro:call(201,'sendPush', 'Hello!')
 => "Hello!"
-Eval:55:value=100+1
+Eval> 55:value=100+1
 Fri May 04 05:03:51 fibaro:call(55,'setValue', '101', '')
 => 101
-Eval:myLamp=55
+Eval> myLamp=55
 => 55
-Eval:myLamp:isOn
+Eval> myLamp:isOn
 => true
 ```
 Last example sets a variable, `myLamp` to 55 and used that in the following expressions. Variables are declared when they are first used. They can also be declared outside the script in Lua to setup variables. Useful for bringing in a home table etc.
