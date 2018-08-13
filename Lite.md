@@ -165,7 +165,25 @@ end -- main()
 ```
 Here we also check for sourceTriggers of type `autostart` or `other` to only post our 'simulated' events at startup of the scene.  
   
-`post` is not only for debugging but is a way to drive the flow of the scene. Lets create a scene that does something at specific times of the day.
+`post` is not only for debugging but is a way to drive the flow of the scene. Posting and reposting  an event in the future is a way to create a loop.
+```
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  event.typ = 'autostart' or event.type = 'other' then
+    post({type='loop', time=60*60, value='Ding!'})  -- start loop every 60min
+    post({type='loop', time=40*60, value='Dong!'})  -- start loop every 40min
+  end
+
+  if event.type == 'loop' then
+     printf(event.value)
+     post(event, event.time)
+  end
+end -- main()
+```
+This starts 2 loops, one that prints "Ding! every 60 minutes and one that prints "Dong!" every 40 minutes. The trick here is that the parts that catches the 'loop' event, also re-posts the event with the specified time delay.  
+
+Lets create a scene that does something at specific times of the day.
 ```
 local times = {
    {"09:30",function() fibaro:debug("Good morning!") end},
@@ -205,7 +223,30 @@ end -- main()
 
 At start of the scene we go through all specified times and posts future events that we can trigger on. This is the only tricky part as we need to understand if the next event happens today or if we passed the time and the next event will be the next day. We define our own custom event of type `time` with the time string and the action to be carried out. We then add code that watch for that custom event and calls the action function. We also make sure to re-post the event 24 hours from now so that we continue to get the events on a daily basis.  
   
-`post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. `post` returns a reference that can be used to cancel the post if it has not expired. An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it off if there are no breaches with a specified amount of time. Note, need to declare `88 value`in the scene header to get the trigger.
+`post`can post an event immediately if the `time` parameter is left out or set to zero. Sometimes if we post something in the future we may want to cancel that post because we changed our mind. `post` returns a reference that can be used to cancel the post if it has not expired. Lets go back to the 'loop' example.
+```
+function main(sourceTrigger)
+  local event = sourceTrigger
+
+  event.typ = 'autostart' or event.type = 'other' then
+    ref = post({type='loop', action='run', time=60*60, value='Ding!'})  -- start loop every 60min
+    post({type='loop', action='stop'},24*60*60) -- Post event that will stop loop in 24 hours
+  end
+
+  if event.type == 'loop' and event.action=='run' then
+     printf(event.value)
+     ref = post(event, event.time)
+  end
+
+  if event.type == 'loop' and event.action=='stop' then
+     cancel(ref)
+  end
+
+end -- main()
+```
+By calling `cancel(ref)` we cancel the last `{type='loop', action='run', time=60*60, value='Ding!'}` we have posted, thus effectively stopping the loop.  
+
+An example is a sensor (id 88) that turns on a lamp  (id 99) when breached and turns it off if there are no breaches with a specified amount of time. Note, need to declare `88 value`in the scene header to get the trigger.
 ```
 local ref = nil
 local minutes = 3
