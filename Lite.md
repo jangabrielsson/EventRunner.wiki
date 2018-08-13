@@ -181,7 +181,7 @@ function main(sourceTrigger)
   end
 end -- main()
 ```
-This starts 2 loops, one that prints "Ding! every 60 minutes and one that prints "Dong!" every 40 minutes. The trick here is that the parts that catches the 'loop' event, also re-posts the event with the specified time delay.  
+This starts 2 loops, one that prints "Ding! every 60 minutes and one that prints "Dong!" every 40 minutes. The trick here is that the part that catches the 'loop' event, also re-posts the event with the specified time delay.  
 
 Lets create a scene that does something at specific times of the day.
 ```
