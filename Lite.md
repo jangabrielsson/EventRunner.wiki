@@ -401,7 +401,7 @@ function main(sourceTrigger)
      postRemote(mathServer,{type='add',val1=77, val2=88})
    end
 
-   if type == 'result' then printf("The sum of 77 and 88 is %s",event.result) end
+   if event.type == 'result' then printf("The sum of 77 and 88 is %s",event.result) end
 end - main()
 ```
 ```
