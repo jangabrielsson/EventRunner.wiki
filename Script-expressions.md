@@ -1,5 +1,4 @@
-Script expressions can be used instead of actions in `Event.event(<event>,<action>)`. Script expressions are strings that are parsed and compiled to a reasonable efficient representation for execution.
-However, the real power is when used with the `Rule.eval` construction.
+Script expressions can be used as actions in `Event.event(<event>,<action>)` and script expressions can be used to setup rules. To setup a script rule, the Rule.eval("script expression") function is used. 
 ***
 ## Rule.eval
 ```Lua
@@ -9,9 +8,9 @@ Rule.eval("<trigger expression> => <expression>")
 Rule.eval("<expression>")
 ```
 Evaluate the script expression and return the result.
-An expression with an '=>' operator is defining a rule.  
+An expression with an '=>' operator defines a rule.  
 There are 3 types of rules;
-* Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that times. Eventual other triggers will be ignored.
+* Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that time. The rule can contain additional expressions but the rule will only be called at the time specified. Additional expression can be used to add extra conditions needed to be true for the rules right hand side to execute.
 ```Lua
 Rule.eval("@sunset-00:15 => kitchen.lamp:on"
 Rule.eval([[@sunset-00:15 & $Presence~='away' => 
@@ -19,7 +18,7 @@ Rule.eval([[@sunset-00:15 & $Presence~='away' =>
 Rule.eval([[@sunset-00:15 & wday('mon-fri') & $Presence~='away' => 
                 kitchen.lamp:on; phone.jan:msg=log('Turning on lamp, Presence=%s',$Presence)]])
 ```
-* Event trigger rules. These will execute the `<expression>` if the event is matched. Ex. 
+* Event trigger rules. These will execute the `<expression>` if an incoming event is matched. Ex. 
 ```Lua
 Rule.eval("#property{deviceID=66} => log('lamp changed state')")
 Rule.eval("#property{deviceID=kitchen.lamp, value='$>0'} => log('kitchen lamp value=%s',value)")
