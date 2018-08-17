@@ -9,7 +9,7 @@ rule("@10:00 & lamp:isOn => lamp:off") -- turn off lamp every day at 10 if it is
 rule("@10:00 & wday('mon-fri') => lamp:off") -- turn off lamp weekdays at 10
 rule("@10:00 & @15:00 => lamp:off") -- turn off lamp every day at 10 and 15
 rule("@10:00 & $Presence=='away' => lamp:off") -- turn off lamp every day at 10 if fibaro global 'Presence' is set to 'away'
-rule("@sunrise+00:15 => lamp:off") -- turn off lamp 15 min after sunset every day
+rule("@sunrise+00:15 => lamp:off") -- turn off lamp 15 min after sunrise every day
 rule("@sunset-00:15 & wday('sat-sun') => lamp:on") -- turn on lamp 15 before sunset every weekend
 rule("@12:00+rnd(-02:00,02:00) => lamp:on") -- turn on lamp randomly between 10:00 and 14:00 every day
 
