@@ -62,10 +62,10 @@ Grammar
 <global> ::= $<symbol> 
 <var> ::= <symbol>
 <event> ::= #<symbol>{<symbol>=<expr>,...,<symbol>=<expr>}
-<constant> ::= 'now' | 'midnight' | 'sunrise' | 'sunset' | 'true' | 'false' | 'nil' | '{}' 
+<constant> ::= 'now' | 'midnight' | 'sunrise' | 'sunset' | 'wnum' | 'true' | 'false' | 'nil' | '{}' 
 <time> ::= HH:MM | HH:MM:SS | YYYY/mm/DD/HH:MM | YYYY/mm/DD/HH:MM:SS
 <timeExpr> ::= <time> | +/<time> | n/<time> | t/<time> 
-<oper> ::= + | - | * | / | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : | ! | @
+<oper> ::= + | - | * | / | % | "|" | & | > | < | >= | <= | == | = | =~ | = | .. | .| : | ! | @
 <expr> ::= <table> | <call> | <event> | <num> | <string> | <constant> | <var> | <global> | <timeExpr> | <addr>
 <expr> ::= <expr> <oper> <expr> | - <expr> | ( <expr> )
 <expr> ::= fn(<var>,...,<var>) <statements> end
@@ -88,11 +88,12 @@ Grammar
 * `midnight`. Constant for os.time() for last midnight
 * `sunset`,`sunrise`. Constant for seconds to sunset orsunrise from midnight
 * `now`. Constant for seconds since midnight to now. E.g. os.time()-midnight
+* `wnum`. Constant for week number. E.g. tonumber(os.date("%V"))
 * `env`. Constant containing the current environment. Ex. `env.event.type=='property'`
 * `!`. Operator for logical negation. Ex. `!true`
 * `&`. Operator for logical AND. Ex. `true & true´
 * `|`. Operator for logical OR. Ex. `true | false´
-* `+`,`-`,`*`,`/`. Mathematical operators. Ex. `55+66-7*3/2`
+* `+`,`-`,`*`,`/`,`%`. Mathematical operators. Ex. `55+66-7*3/2`
 * `+=`,`-=`,`*=`. Increment variable. Ex. `a+=7*3/2`. Does not currently work with globals.
 * `>`,`<`,`>=`,`<=`,`~=`,`==`. Logical operators for comparision. Ex. `56 >= 44`
 * `progn`.
