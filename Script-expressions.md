@@ -1,4 +1,4 @@
-Script expressions can be used as actions in `Event.event(<event>,<action>)` and script expressions can be used to setup rules. To setup a script rule, the Rule.eval("script expression") function is used. 
+Script expressions can be used as actions in `Event.event(<event>,<action>)`, but most useful are script expressions to setup standalone rules. To setup a script rule, the Rule.eval("script expression") function is used. 
 ***
 ## Rule.eval
 ```Lua
@@ -7,10 +7,10 @@ Rule.eval("daily(<time>)&<expression> => <expression>")
 Rule.eval("<trigger expression> => <expression>")
 Rule.eval("<expression>")
 ```
-Evaluate the script expression and return the result.
-An expression with an '=>' operator defines a rule.  
+´Rule.eval´ evaluates the script expression and return the result.
+An expression containing an '=>' operator defines a rule that are saved and will be invoked according to events happening.  
 There are 3 types of rules;
-* Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that time. The rule can contain additional expressions but the rule will only be called at the time specified. Additional expression can be used to add extra conditions needed to be true for the rules right hand side to execute.
+* Daily/scheduling rules. Any rule with a left hand side that contains a daily/@ expression will be called at that time-event. The rule can contain additional expressions but the rule will only be called at the time specified. Additional expression can be used to add extra conditions needed to be true for the rules right hand side to execute.
 ```Lua
 Rule.eval("@sunset-00:15 => kitchen.lamp:on"
 Rule.eval([[@sunset-00:15 & $Presence~='away' => 
@@ -51,7 +51,7 @@ Rule.load([[
       a=6;b=8
       log("%d+%d=%d",a,b,a+b)
       55:isOn => 77:off;
-      log("Turning of lamp!")
+        log("Turning of lamp!")
    ]])
 ```
 ***
@@ -82,9 +82,12 @@ Grammar
 
 * `<var>`. User defined variables. If a variable doesn't exists, it is created when first assigned. Ex. `a=42; print(a)`
 * `$<global>`. References to global 'Fibaro' variables. Ex. `$TimeOfDay='Night'` = `fibaro:setGlobal('TimeOfDay','Night')`
+* `#<event>[{<table>}]`. Event structure. Ex. `#property{deviceID=55}` = `{type='property', deviceID=55}`. `#test` = `{type='test'}`
 * `DD:DD[:DD]`. Time constant. Ex. `00:10` = `60*10 seconds`, `10:05:30` = `3600*10+5*60+30 seconds`.
 * `YEAR/MONTH/DAY/DD:DD[:DD]`. Long date constant. Ex. `2018/12/25/08:00`. Converted to seconds since 1 Jan. 1970 (os.time())
-* `#<event>[{<table>}]`. Event structure. Ex. `#property{deviceID=55}` = `{type='property', deviceID=55}`. `#test` = `{type='test'}`
+* `+/DD:DD[:DD]`. Time constant + current time. Ex. `+/00:10` = `os.time()+10*60`.
+* `t/DD:DD[:DD]`. Time constant + midnight. 
+* `n/DD:DD[:DD]`. 
 * `midnight`. Constant for os.time() for last midnight
 * `sunset`,`sunrise`. Constant for seconds to sunset orsunrise from midnight
 * `now`. Constant for seconds since midnight to now. E.g. os.time()-midnight
