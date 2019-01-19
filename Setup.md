@@ -1,10 +1,14 @@
 This is a note on installing the EventRunner framework.
  
 First, I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
+
 I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other IDE with support for Lua would work.
+
 Download and install Lualibs with Fibaro/JSON APIs. The link also has a tutorial how to setup ZeroBrane. The "library" files may need to go in special directories for your IDE/Lua installation.
+
 Download 'EventRunner.lua', 'EventRunnerDebug.lua', ’example_rules.lua', and ’globals.data’ and and put them in your working directory. Or download the whole repository. Be aware that the version number in the EventRunner.lua file and the EventRunnerDebug.lua must be the same or it will complain. This may occur if I update the files but you have old scenes based on earlier version of the framework. 
 Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'example_rules.lua' file (Note! it depends on the HomeTable definition in ’globals.data’). Play around with enabling other scenarios in that file.
+
  
 There are a few variables in the beginning of the 'EventRunner.lua' file that affect the execution.
 *   _sceneName = "AutoLight". Set to the name of your scene, ex "AutoLight". It's printed as a part of the start-up message.
