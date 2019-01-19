@@ -102,11 +102,45 @@ function main()
 end -- main()
 ```
 
+Typically, you want to read in some configuration data stored in a fibaro global when starting up. Like a HomeTable containing deviceID definitions. If you store the name of your HomeTable variable in '_deviceTable' and also creates a "globals.data" file in the working directory with your home table data (and other globals) it will be read in when the framework starts. The format of the file is a json format and reasonable easy to edit. However, you can copy your globals from the HC2 to the file by running these commands in main()
 
+```Lua
+_System.readGlobalsFromHC2()
+_System.writeGlobalsToFile()
+```
 
-The user defined event handlers or rules goes in the main function in the beginning of the file.   
+Then it is easy to move the code between off-line testing and the HC2; when running off-line testing, doing a fibaro:getGlobalValue(_deviceTable) will read the hometable from the file, but when running on the HC2 it will read the fibaro global.
+ 
+Calling 'Util.defvars' will make the table definitions available for EventScript rules, and 'Util.reverseMapDef' makes the debug output nicer when printing deviceIDs.
 
-A lot of design has gone into being able to run the framework on a PC/Mac for debugging and make it behave as on the HC2. It saves a lot of time and improves the chance that the HC2 will stay up. With _REMOTE set to true the rules will call fibaro functions via the API so lamps are turned on/off etc. Be aware though that if running on _speedtime, lamps will flicker…    
+```Lua
+---------------- Callbacks to user code --------------------
+func﻿tion main()
+--  local devs = json.decode(fibaro:getGlobalValue(_deviceTable))
+--  Assume devs will be assigned the following structure
+  local devs = {kitchen = {lamp=6, sensor=9}, front={lock=19, lamp=11}}
 
-So, debug the rules on a PC/Mac and when they behave as expected copy the framework/scene to the HC2 and test it out there. However, it is not possible to speed timers on the HC2.   
-The framework makes heavy use of ‘setTimeout’ and I have a feeling that the HC2 not always behave well when stopping/restarting a scene with many active timers… just a feeling, but better be safe. I’m running on 4.160 and my HC2 has 63 days uptime…
+  Util.defvars(devs) -- Calling defvars on 'devs' we will make 'kitchen.lamp', 'kitchen.sensor', 'front.lock', 'front.lamp'available from within EventScript rules
+  
+  Util.reverseMapDef(devs) -- Calling reverseMapDef on devs makes the debug output use 'kitchen.lamp' instead of 6...
+  -- lets start
+﻿
+  Rule.eval("@sunset-15 => front.lamp:on; log('Turning on lamp in the evening')")
+﻿﻿
+end -- main()﻿﻿
+```
+
+_SPEEDTIME as described in the beginning is very convenient to speed through long time periods when debugging off-line. However, inside main(), as the first thing, it is also possible to set what time it should be when the script starts running which is convenient if one wants to test certain time periods. (and it's also possible to change the _SPEEDTIME variable)
+
+```Lua
+f﻿unction main()
+_System.setTime("08:00",24*36) -- set clock to 08:00 when running, and run for 36 days
+...
+end﻿﻿
+```
+
+A lot of design has gone into being able to run the framework on a PC/Mac for debugging and make it behave as on the HC2. It saves a lot of time and improves the chance that the HC2 will stay up. With _REMOTE set to true the rules will call fibaro functions via the API so lamps are turned on/off etc. Be aware though that if running on _speedtime, lamps will flicker… Note, that it is not possible to speed timers on the HC2.
+ 
+Also, even if you are not using the EventRunner framework with Lua event handlers or EventScript rules it is still a very convenient test bench for HC2 code in general. Inside 'main() .. end' all fibaro functions are available, fibaro:sleep(), HTTPClient, setTimeout works etc... and it it's possible to run faster than realtime, set breakpoints etc. Often when I try to help others in the forum with standard lua scenes I can quickly bring the code into the EventRunner man() function and test and debug it without having to do a lot of changes...
+ 
+So, debug the rules on a PC/Mac and when they behave as expected copy the the whole framework/scene to the HC2 and it should run correct!
