@@ -1,4 +1,33 @@
-First off I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
+This is a note on installing the EventRunner framework.
+ 
+First, I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
+I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other IDE with support for Lua would work.
+Download and install Lualibs with Fibaro/JSON APIs. The link also has a tutorial how to setup ZeroBrane. The "library" files may need to go in special directories for your IDE/Lua installation.
+Download 'EventRunner.lua', 'EventRunnerDebug.lua', ’example_rules.lua', and ’globals.data’ and and put them in your working directory. Or download the whole repository. Be aware that the version number in the EventRunner.lua file and the EventRunnerDebug.lua must be the same or it will complain. This may occur if I update the files but you have old scenes based on earlier version of the framework. 
+Fire up the IDE and load 'EventRunner.lua' and run it. It is setup to run test examples from the 'example_rules.lua' file (Note! it depends on the HomeTable definition in ’globals.data’). Play around with enabling other scenarios in that file.
+ 
+There are a few variables in the beginning of the 'EventRunner.lua' file that affect the execution.
+*   _sceneName = "AutoLight". Set to the name of your scene, ex "AutoLight". It's printed as a part of the start-up message.
+*   _deviceTable = "devicemap". Not mandatory, but good practice to give a name to your HomeTable global. Allows you to code like HT = json.decode(fibaro:getGlobalValue(_deviceTable))
+*   _ruleLogLength = 80. When logging, truncate printout.
+*   _HueIP = "192.168.1.153". Set to Hue bridge IP. If set to nil will not start Hue system.
+*   _HueUserName="xyz". Set to Hue user name. 
+*   _myNodeRed = "http://192.168.1.50:1880/eventrunner" . Not mandatory, Ex. used for Event.postRemote(_myNodeRed,{type='test})
+Th﻿en there are some variables that only affect the FrameWork when running offline.
+*   _GUI = false. Open WX GUI for event triggers, Requires Lua 5.1 in ZBS
+*   _SPEEDTIME = 24*36. Offline only, Speed through X hours, set to false will run in real-time. Very convenient for debugging schedulers running over days... Ex. 24*7 will speed through 1 week.
+*   _EVENTSERVER = true. Starts port on 6872 listening for incoming events (Node-red, HC2 etc)
+*  _REMOTE=false. If set to true will use FibaroSceneAPI to call functions on HC2, else emulate them locally...
+* hc2_user. HC2 credentials, used for api.x/FibaroSceneAPI calls
+* hc2_pwd. HC2 credentials, used for api.x/FibaroSceneAPI calls
+* hc2_ip. ip address to HC2, used for api.x/FibaroSceneAPI calls
+ 
+There is also a _debugFlags table where logging of various subsystems in the framework can be turned on
+ _debugFlags = {post=true,invoke=false,eventserver=true,triggers=false,dailys=false,timers=false,rule=false,ruleTrue=false,fibaro=true,fibaroGet=false,fibaroSet=false,sysTimers=false, scene=true }
+ 
+The EventRunnerDebug.lua file is included in the framework but is only included if running off-line as HC2 doesn't support 'dofile'. However, this is the point as the file contains HC2 functions needed for off-line running. Like 'setTimeout', 'net.HTTPClient' etc, and implementations of fibaro:* functions.
+ 
+The default EventRunner scene will have the below structure (for EventRunner.lua, EventRunnerLite is slightly different)First off I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
 * I recommend ZeroBrane Studio. It's free and cross platform. I guess that any other would work.
 * Download and install [Lualibs](https://forum.fibaro.com/topic/24319-tutorial-zerobrane-usage-lua-coding/) with Fibaro/JSON APIs. The link also has a tutorial how to setup ZeroBrane.
 * Download '[EventRunner.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunner.lua)', '[EventRunnerDebug.lua](https://github.com/jangabrielsson/EventRunner/blob/master/EventRunnerDebug.lua)', ’[example_rules.lua](https://github.com/jangabrielsson/EventRunner/blob/master/example_rules.lua)', and ’[devicemap.data](https://github.com/jangabrielsson/EventRunner/blob/master/devicemap.data)’ and and put them in your working directory
