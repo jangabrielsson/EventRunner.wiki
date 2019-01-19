@@ -32,7 +32,7 @@ The EventRunnerDebug.lua file is included in the framework but is only included 
  
 The default EventRunner scene will have the below structure (for EventRunner.lua, EventRunnerLite is slightly different)
 
-```
+```Lua
 --[[
 %% properties
 %% events
@@ -84,6 +84,26 @@ end -- main()
 ------------------- EventModel - Don't change! --------------------  
 <Rest of the framework code>
 ```
+The user defined event handlers or rules goes in the main() function in the beginning of the file. Default is to include some example rules defined in "example-rules.lua" but you replace that with your own Lua event handlers or EventScript rules.
+Ex.
+```Lua
+---------------- Callbacks to user code --------------------
+function main()
+  local devs = json.decode(fibaro:getGlobalValue(_deviceTable))
+  Util.defvars(devs)
+  Util.reverseMapDef(devs)
+  -- lets start
+  
+  Event.event({type='property', deviceID=dev.kitchen.lamp, value='$>0'},
+    function(env) Log(LOG.LOG,"Lamp (deviceID:%s) was turned on",dev.kitchen.lamp) end)
+
+  Rule.eval("@sunset-15 => front.lamp:on; log('Turning on lamp in the evening')")
+
+end -- main()
+```
+
+
+
 The user defined event handlers or rules goes in the main function in the beginning of the file.   
 
 A lot of design has gone into being able to run the framework on a PC/Mac for debugging and make it behave as on the HC2. It saves a lot of time and improves the chance that the HC2 will stay up. With _REMOTE set to true the rules will call fibaro functions via the API so lamps are turned on/off etc. Be aware though that if running on _speedtime, lamps will flicker…    
