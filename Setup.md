@@ -30,7 +30,7 @@ There is also a _debugFlags table where logging of various subsystems in the fra
  
 The EventRunnerDebug.lua file is included in the framework but is only included if running off-line as HC2 doesn't support 'dofile'. However, this is the point as the file contains HC2 functions needed for off-line running. Like 'setTimeout', 'net.HTTPClient' etc, and implementations of fibaro:* functions.
  
-The default EventRunner scene will have the below structure (for EventRunner.lua, EventRunnerLite is slightly different)First off I really recommend setting up an IDE off-line on a PC/Mac to test and debug scenes created with the framework before deploying them on the HC2.
+The default EventRunner scene will have the below structure (for EventRunner.lua, EventRunnerLite is slightly different)
 
 ```
 --[[
